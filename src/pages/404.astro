@@ -1,0 +1,67 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Stránka nenalezena | Ondřej Malý"
+  description="Stránka, kterou hledáte, nebyla nalezena."
+  showCta={false}
+>
+  <section class="not-found">
+    <div class="container not-found__inner">
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <h1 class="not-found__title">Stránka nenalezena</h1>
+      <p class="not-found__sub">Stránka, kterou hledáte, byla přesunuta nebo neexistuje.</p>
+      <div class="not-found__links">
+        <a href="/" class="btn btn-primary">Zpět na hlavní stránku</a>
+        <a href="/konzultace" class="btn btn-outline">Rezervovat konzultaci</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .not-found {
+    min-height: 80svh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+    padding-bottom: 5rem;
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    max-width: 560px;
+  }
+
+  .not-found__code {
+    font-size: clamp(5rem, 15vw, 12rem);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--color-line-strong);
+  }
+
+  .not-found__title {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+  }
+
+  .not-found__sub {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-grey);
+    line-height: 1.5;
+  }
+
+  .not-found__links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+</style>

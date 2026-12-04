@@ -1,0 +1,37 @@
+[
+  {
+    "id": "faq-1",
+    "question": "Pro koho je coaching vhodný?",
+    "answer": "Spolupracuji s obchodníky, sportovci, podnikateli a lidmi, kteří chtějí stabilní výkon bez vyhoření. Vhodné pro každého, kdo chce pracovat s myšlením, ne jen s technikou.",
+    "order": 1,
+    "category": "general"
+  },
+  {
+    "id": "faq-2",
+    "question": "Jak probíhá první konzultace?",
+    "answer": "První setkání trvá 60 minut, probíhá online nebo osobně. Mluvíme o vašich cílech, aktuálních překážkách a tom, jestli spolupráce dává smysl. Bez závazku.",
+    "order": 2,
+    "category": "general"
+  },
+  {
+    "id": "faq-3",
+    "question": "Jak dlouho spolupráce trvá?",
+    "answer": "Záleží na formátu. Jednorázová konzultace je bez jakýchkoli závazků. Pravidelný 1:1 coaching probíhá typicky 3 až 6 měsíců s týdenními setkáními. Intenzivní program se nastavuje individuálně podle cíle.",
+    "order": 3,
+    "category": "general"
+  },
+  {
+    "id": "faq-4",
+    "question": "Garantujete výsledky?",
+    "answer": "Výsledky závisejí na vašem zapojení a konzistenci. Coaching vytváří podmínky a strukturu — rozhodnutí a práce jsou na vás. To je také jediný způsob, jak výsledky vydrží.",
+    "order": 4,
+    "category": "general"
+  },
+  {
+    "id": "faq-5",
+    "question": "Je to investiční poradenství?",
+    "answer": "Ne. Coaching v oblasti tradingu se zaměřuje výhradně na psychologii, disciplínu a rozhodování, nikoli na doporučení konkrétních obchodů nebo investic. Obchodování nese riziko ztráty.",
+    "order": 5,
+    "category": "trading"
+  }
+]

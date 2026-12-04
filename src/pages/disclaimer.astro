@@ -1,0 +1,78 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Disclaimer | Ondřej Malý — Performance Coach"
+  description="Důležité upozornění k coachingu v oblasti tradingu. Není to investiční poradenství."
+  showCta={false}
+>
+  <PageHero
+    label="Disclaimer"
+    title="Důležité upozornění"
+    sub="Přečtěte si prosím tento disclaimer, pokud uvažujete o coachingu v oblasti tradingu nebo finančního výkonu."
+  />
+
+  <section class="legal-page">
+    <div class="container legal-page__inner">
+      <div class="legal-content">
+
+        <div class="disclaimer-highlight">
+          <p>Coaching poskytovaný Ondřejem Malým v oblasti tradingu a obchodování na finančních trzích se zaměřuje <strong>výhradně na psychologické, behaviorální a disciplinární aspekty výkonu</strong>.</p>
+        </div>
+
+        <h2>Co coaching není</h2>
+        <ul>
+          <li>Investiční poradenství ve smyslu zákona č. 256/2004 Sb. o podnikání na kapitálovém trhu</li>
+          <li>Doporučení k nákupu nebo prodeji konkrétních cenných papírů, instrumentů nebo aktiv</li>
+          <li>Finanční poradenství, správa aktiv ani portfolio management</li>
+          <li>Psychoterapie ani klinická psychologická péče</li>
+        </ul>
+
+        <h2>Rizika obchodování</h2>
+        <p>Obchodování na finančních trzích (akcie, futures, forex, kryptoměny a jiné deriváty) nese <strong>riziko ztráty vloženého kapitálu</strong>, a to i ztráty přesahující vložené prostředky v případě pákového obchodování.</p>
+        <p>Výsledky dosažené v minulosti nejsou zárukou výsledků budoucích. Žádná metoda, systém ani coaching negarantuje zisky.</p>
+
+        <h2>Odpovědnost</h2>
+        <p>Ondřej Malý nenese odpovědnost za jakékoli finanční ztráty nebo škody vzniklé v souvislosti s obchodováním na finančních trzích. Veškerá rozhodnutí o obchodech jsou výhradně věcí klienta.</p>
+
+        <h2>Regulace</h2>
+        <p>Ondřej Malý není regulovaným subjektem ve smyslu zákona o podnikání na kapitálovém trhu a nevykonává žádnou regulovanou investiční službu.</p>
+
+        <p class="legal-note">Tento disclaimer byl připraven jako informační základ. Doporučujeme finální znění nechat posoudit právníkem se specializací na finanční právo.</p>
+
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .legal-page { padding-block: var(--section-pad); }
+  .legal-page__inner { max-width: 780px; }
+  .legal-content { display: flex; flex-direction: column; gap: 0; }
+
+  .disclaimer-highlight {
+    background: var(--color-ice-2);
+    border-left: 3px solid var(--color-blue);
+    padding: 1.5rem;
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    margin-bottom: 2.5rem;
+  }
+
+  .disclaimer-highlight p {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  .disclaimer-highlight strong { font-weight: 500; }
+
+  .legal-content h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; color: var(--color-ink); margin-top: 2.5rem; margin-bottom: 0.875rem; }
+  .legal-content p, .legal-content li { font-size: var(--font-size-body); color: var(--color-grey); line-height: var(--line-height-body); }
+  .legal-content p + p { margin-top: 0.75rem; }
+  .legal-content a { color: var(--color-blue); }
+  .legal-content strong { color: var(--color-ink); font-weight: 500; }
+  .legal-content ul { margin-top: 0.75rem; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .legal-note { margin-top: 2.5rem !important; padding: 1.25rem 1.5rem; background: var(--color-ice); border-radius: var(--radius-card); font-size: 13px !important; }
+</style>

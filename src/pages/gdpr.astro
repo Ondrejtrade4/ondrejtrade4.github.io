@@ -1,0 +1,103 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Ochrana osobních údajů (GDPR) | Ondřej Malý"
+  description="Informace o zpracování osobních údajů na webu ondrejmaly.cz."
+  showCta={false}
+>
+  <PageHero
+    label="Právní dokumenty"
+    title="Ochrana osobních údajů"
+    sub="Informace o zpracování osobních údajů podle nařízení GDPR."
+  />
+
+  <section class="legal-page">
+    <div class="container legal-page__inner">
+      <div class="legal-content">
+
+        <h2>Správce osobních údajů</h2>
+        <p>Správcem osobních údajů je Ondřej Malý, IČO: [PLACEHOLDER], se sídlem [PLACEHOLDER — adresa].</p>
+        <p>Kontakt: <a href="mailto:ondrej@ondrejmaly.cz">ondrej@ondrejmaly.cz</a></p>
+
+        <h2>Jaké osobní údaje zpracovávám</h2>
+        <p>V rámci tohoto webu zpracovávám osobní údaje, které mi dobrovolně sdělíte prostřednictvím kontaktního formuláře:</p>
+        <ul>
+          <li>Jméno a příjmení</li>
+          <li>E-mailová adresa</li>
+          <li>Telefonní číslo (pokud ho uvedete)</li>
+          <li>Obsah zprávy, kterou odešlete</li>
+        </ul>
+
+        <h2>Účel zpracování</h2>
+        <p>Osobní údaje zpracovávám výhradně za účelem odpovědi na váš dotaz nebo rezervaci konzultace. Údaje nepoužívám k marketingovým účelům bez vašeho výslovného souhlasu.</p>
+
+        <h2>Doba uchovávání</h2>
+        <p>Osobní údaje uchovávám po dobu nezbytnou k vyřízení vašeho dotazu, nejdéle 1 rok od posledního kontaktu.</p>
+
+        <h2>Vaše práva</h2>
+        <p>Máte právo na přístup ke svým osobním údajům, jejich opravu, výmaz nebo omezení zpracování. Máte také právo vznést námitku proti zpracování a právo na přenositelnost dat.</p>
+        <p>Žádost o uplatnění práv zasílejte e-mailem na <a href="mailto:ondrej@ondrejmaly.cz">ondrej@ondrejmaly.cz</a>.</p>
+
+        <h2>Soubory cookie</h2>
+        <p>Tento web nepoužívá sledovací cookies ani analytické nástroje třetích stran. Nesbírám žádné anonymizované statistiky o návštěvnosti.</p>
+
+        <p class="legal-note">Tento dokument je platný od [PLACEHOLDER — datum]. Pro plný text zpracovaný právníkem prosím kontaktujte správce.</p>
+
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .legal-page { padding-block: var(--section-pad); }
+
+  .legal-page__inner { max-width: 780px; }
+
+  .legal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .legal-content h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin-top: 2.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .legal-content h2:first-child { margin-top: 0; }
+
+  .legal-content p,
+  .legal-content li {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: var(--line-height-body);
+  }
+
+  .legal-content p + p { margin-top: 0.75rem; }
+
+  .legal-content a { color: var(--color-blue); }
+
+  .legal-content ul {
+    margin-top: 0.75rem;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .legal-note {
+    margin-top: 2.5rem !important;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    font-size: 13px !important;
+    color: var(--color-grey) !important;
+  }
+</style>

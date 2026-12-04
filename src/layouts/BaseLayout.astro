@@ -1,0 +1,108 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { cs } from '../i18n/cs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = cs.meta.title,
+  description = cs.meta.description,
+  ogImage = '/og/og-default.jpg',
+  canonical = Astro.site?.toString().replace(/\/$/, '') + Astro.url.pathname,
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={Astro.site + ogImage.replace(/^\//, '')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Self-hosted Hanken Grotesk — no Google Fonts CDN -->
+    <link rel="preload" href="/hanken-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/hanken-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Hero image preload for LCP -->
+    <link rel="preload" href="/hero-visual.webp" as="image" fetchpriority="high" />
+    <!-- Logo preload (both variants) -->
+    <link rel="preload" href="/logo.webp" as="image" />
+    <link rel="preload" href="/logo-dark.webp" as="image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": ["Person", "ProfessionalService"],
+      "name": "Ondřej Malý",
+      "description": "Performance coach pro obchodníky, sportovce a podnikatele.",
+      "url": "https://ondrejmaly.cz",
+      "serviceType": "Performance Coaching",
+      "areaServed": { "@type": "Country", "name": "Czech Republic" },
+    })} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body>
+    <slot />
+
+    <script>
+      import Lenis from 'lenis';
+
+      const lenis = new Lenis({
+        lerp: 0.09,
+        smoothWheel: true,
+        syncTouch: false,
+      });
+
+      function raf(time: number) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // Reveal on scroll
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const delay = Number(el.dataset.delay ?? 0);
+              setTimeout(() => el.classList.add('in'), delay);
+              io.unobserve(el);
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('in'));
+      }
+    </script>
+  </body>
+</html>

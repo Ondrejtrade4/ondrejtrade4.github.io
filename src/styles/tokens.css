@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── PALETTE ─── */
+  --color-white:      #FFFFFF;
+  --color-ice:        #EEF4FA;   /* very light ice blue — section backgrounds */
+  --color-ice-2:      #E4EFF8;   /* slightly deeper ice — card hover, borders */
+  --color-blue-light: #8FB8DE;   /* brand light blue — decorative, illustration */
+  --color-blue:       #2F6FA8;   /* primary interactive — links, active states */
+  --color-blue-hover: #245A8A;
+  --color-blue-soft:  rgba(47,111,168,0.08);
+  --color-blue-line:  rgba(47,111,168,0.18);
+  --color-ink:        #0B0D10;   /* primary text, dark sections */
+  --color-ink-2:      #1A2030;   /* dark section bg variant */
+  --color-grey:       #5B6470;   /* secondary text */
+  --color-grey-light: #8A939E;   /* muted / placeholders */
+  --color-line:       rgba(11,13,16,0.07);
+  --color-line-strong: rgba(11,13,16,0.14);
+
+  /* ─── TYPOGRAPHY ─── */
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, -apple-system, sans-serif;
+
+  --font-size-h1:     clamp(40px, 6vw, 88px);
+  --font-size-h2:     clamp(28px, 3.5vw, 52px);
+  --font-size-h3:     clamp(20px, 2vw, 26px);
+  --font-size-body-lg: 1.125rem;  /* 18px */
+  --font-size-body:    1.0625rem; /* 17px */
+  --font-size-small:   0.9375rem; /* 15px */
+  --font-size-label:   0.8125rem; /* 13px */
+
+  --font-weight-body:    400;
+  --font-weight-medium:  500;
+  --font-weight-heading: 600;
+
+  --line-height-h1:   1.02;
+  --line-height-h2:   1.08;
+  --line-height-body: 1.65;
+  --line-height-tight: 1.2;
+
+  --letter-spacing-h1:    -0.03em;
+  --letter-spacing-h2:    -0.02em;
+  --letter-spacing-label: 0.10em;
+
+  /* ─── RADII ─── */
+  --radius-section: 28px;
+  --radius-card:    20px;
+  --radius-input:   14px;
+  --radius-btn:     9999px;
+  --radius-sm:      10px;
+
+  /* ─── SPACING ─── */
+  --section-pad:  clamp(80px, 11vh, 160px);
+  --container:    1480px;
+  --gutter:       clamp(20px, 5vw, 60px);
+  --prose-max:    66ch;
+
+  /* ─── ANIMATION ─── */
+  --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out:      cubic-bezier(0.0, 0, 0.2, 1);
+  --dur-fast:      180ms;
+  --dur-med:       440ms;
+  --dur-sig:       1200ms; /* signature line settle */
+}
+
+:root {
+  /* shorthand aliases used in inline styles */
+  --white:      #FFFFFF;
+  --ice:        #EEF4FA;
+  --blue-light: #8FB8DE;
+  --blue:       #2F6FA8;
+  --ink:        #0B0D10;
+  --grey:       #5B6470;
+  --ease:       cubic-bezier(0.22, 1, 0.36, 1);
+}

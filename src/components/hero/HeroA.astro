@@ -1,0 +1,250 @@
+---
+import { cs } from '../../i18n/cs';
+const { hero } = cs;
+---
+
+<section class="hero" aria-label="Úvodní sekce">
+
+  <!-- Full-height portrait — right half, bleeds to viewport edge -->
+  <div class="hero__portrait" aria-hidden="true">
+    <img
+      src="/hero-visual.webp"
+      alt=""
+      width="1120"
+      height="1680"
+      loading="eager"
+      fetchpriority="high"
+      class="hero__portrait-img"
+      id="heroBg"
+    />
+    <div class="hero__portrait-fade"></div>
+  </div>
+
+  <!-- Text content — left side -->
+  <div class="container hero__inner">
+    <div class="hero__content">
+
+      <p class="hero__label reveal">{hero.label}</p>
+
+      <h1 class="hero__h1 reveal" data-delay="80">
+        {hero.h1}
+      </h1>
+
+      <p class="hero__sub reveal" data-delay="160">
+        {hero.sub}
+      </p>
+
+      <div class="hero__ctas reveal" data-delay="240">
+        <a href={hero.primaryHref} class="hero__btn-primary">
+          {hero.primaryCta}
+        </a>
+        <a href={hero.secondaryHref} class="hero__btn-secondary">
+          {hero.secondaryCta}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom line -->
+  <div class="hero__floor" aria-hidden="true">
+    <div class="container">
+      <div class="hero__floor-line"></div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  /* ── Hero shell ── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    background: var(--color-ink);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Portrait panel ── */
+  .hero__portrait {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 54%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero__portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  /* Directional gradient: dark left → transparent right + dark bottom */
+  .hero__portrait-fade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, var(--color-ink) 0%, rgba(11,13,16,0.85) 22%, rgba(11,13,16,0.30) 52%, transparent 72%),
+      linear-gradient(to top, var(--color-ink) 0%, rgba(11,13,16,0.20) 18%, transparent 35%);
+  }
+
+  /* ── Text content ── */
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 50%;
+    align-items: center;
+    padding-top: clamp(100px, 12vh, 140px);
+    padding-bottom: clamp(60px, 8vh, 100px);
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 580px;
+  }
+
+  /* Label */
+  .hero__label {
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-blue-light);
+    opacity: 0.90;
+  }
+
+  /* H1 */
+  .hero__h1 {
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-h1);
+    letter-spacing: var(--letter-spacing-h1);
+    color: #fff;
+    margin: 0;
+  }
+
+  /* Sub */
+  .hero__sub {
+    font-size: var(--font-size-body-lg);
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    max-width: 44ch;
+  }
+
+  /* CTAs */
+  .hero__ctas {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    flex-wrap: wrap;
+  }
+
+  /* Primary: white bg + ink text */
+  .hero__btn-primary {
+    display: inline-flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 1.875rem;
+    font-size: var(--font-size-body);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background: #fff;
+    color: var(--color-ink);
+    border: none;
+    border-radius: var(--radius-btn);
+    text-decoration: none;
+    transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+    cursor: pointer;
+  }
+
+  .hero__btn-primary:hover {
+    background: var(--color-ice);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,255,255,0.12);
+  }
+
+  /* Secondary: ghost white */
+  .hero__btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 52px;
+    padding: 0 1.5rem;
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: var(--radius-btn);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+
+  .hero__btn-secondary:hover {
+    color: #fff;
+    border-color: rgba(255,255,255,0.55);
+    transform: translateX(3px);
+  }
+
+  /* ── Floor ── */
+  .hero__floor {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__floor-line {
+    height: 1px;
+    background: rgba(255,255,255,0.10);
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 900px) {
+    .hero {
+      min-height: 100svh;
+    }
+
+    /* Photo becomes full-width background with dark overlay on mobile */
+    .hero__portrait {
+      position: absolute;
+      width: 100%;
+      bottom: auto;
+      height: 65%;
+    }
+
+    .hero__portrait-fade {
+      background:
+        linear-gradient(to bottom, rgba(11,13,16,0.55) 0%, rgba(11,13,16,0.10) 30%, rgba(11,13,16,0.40) 60%, var(--color-ink) 85%),
+        linear-gradient(to right, rgba(11,13,16,0.40) 0%, transparent 60%);
+    }
+
+    .hero__inner {
+      grid-template-columns: 1fr;
+      align-items: flex-end;
+      padding-top: calc(65% + 20px); /* push text below photo area */
+      padding-bottom: 3rem;
+    }
+
+    .hero__content {
+      max-width: none;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero__ctas { flex-direction: column; align-items: stretch; }
+    .hero__btn-primary,
+    .hero__btn-secondary { width: 100%; justify-content: center; }
+  }
+</style>

@@ -1,0 +1,260 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Jak pracuji | Ondřej Malý — Performance Coach"
+  description="Detailní popis metody. Čtyři fáze spolupráce: diagnostika, nastavení, práce, ukotvení. Bez obecných rad, s konkrétní strukturou."
+>
+  <PageHero
+    label="Metoda"
+    title="Jak spolupráce funguje"
+    sub="Čtyři fáze. Konkrétní výstupy v každé z nich. Žádné obecné rady — jen struktura, která funguje."
+  />
+
+  <!-- Method phases detail -->
+  <section class="method-page">
+    <div class="container">
+
+      <ol class="method-phases-detail" role="list">
+
+        <li class="phase-detail reveal">
+          <div class="phase-detail__num" aria-hidden="true">1</div>
+          <div class="phase-detail__content">
+            <h2 class="phase-detail__title">Diagnostika</h2>
+            <p class="phase-detail__lead">Zjistíme, kde přesně se výkon ztrácí a proč. Bez odhadů, s konkrétními daty.</p>
+            <div class="phase-detail__body">
+              <p>Každý člověk přichází s jiným profilem. Trader, který porušuje risk management, má jiný problém než sportovec, který hraje jinak než trénuje. Diagnostika není checklist — je to přesná mapa.</p>
+              <p>V první fázi analyzujeme vaše vzorce chování pod tlakem, vaše silné stránky a konkrétní momenty, kdy výkon selhává. Výstupem je jasný obraz toho, co se skutečně děje.</p>
+            </div>
+            <ul class="phase-detail__outputs">
+              <li>Identifikace klíčových momentů selhání</li>
+              <li>Mapa vzorců chování pod tlakem</li>
+              <li>Jasné priority pro práci</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="phase-detail reveal" data-delay="80">
+          <div class="phase-detail__num" aria-hidden="true">2</div>
+          <div class="phase-detail__content">
+            <h2 class="phase-detail__title">Nastavení</h2>
+            <p class="phase-detail__lead">Definujeme cíl, cestu a kritéria úspěchu. Konkrétní, měřitelné, vaše.</p>
+            <div class="phase-detail__body">
+              <p>Cíle bez kritérií jsou jen přání. V druhé fázi nastavujeme specifické, měřitelné výstupy spolupráce. Nejen "chci být lepší pod tlakem", ale konkrétně: jak poznáme, že výkon se změnil?</p>
+              <p>Zároveň definujeme strukturu práce — jak budeme pracovat, jak rychle, jaké jsou realistické milníky.</p>
+            </div>
+            <ul class="phase-detail__outputs">
+              <li>Konkrétní, měřitelné cíle spolupráce</li>
+              <li>Realistický harmonogram</li>
+              <li>Kritéria úspěchu</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="phase-detail reveal" data-delay="160">
+          <div class="phase-detail__num" aria-hidden="true">3</div>
+          <div class="phase-detail__content">
+            <h2 class="phase-detail__title">Práce</h2>
+            <p class="phase-detail__lead">Pravidelná setkání, zpětná vazba, korekce kurzu. Jdeme hloubkou, ne šíří.</p>
+            <div class="phase-detail__body">
+              <p>Většina spolupráce probíhá online, setkáváme se jednou týdně. Každé setkání má strukturu — reflektujeme minulý týden, pracujeme na konkrétním bodě, nastavujeme práci na příští týden.</p>
+              <p>Mezi setkáními jsem dostupný pro zpětnou vazbu na konkrétní situace. Výkon se mění v reálném čase, ne jen na setkáních.</p>
+            </div>
+            <ul class="phase-detail__outputs">
+              <li>Týdenní setkání (online nebo osobně)</li>
+              <li>Podpora a zpětná vazba mezi setkáními</li>
+              <li>Průběžné hodnocení pokroku</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="phase-detail reveal" data-delay="240">
+          <div class="phase-detail__num" aria-hidden="true">4</div>
+          <div class="phase-detail__content">
+            <h2 class="phase-detail__title">Ukotvení</h2>
+            <p class="phase-detail__lead">Výsledky, které vydrží i bez další podpory. Systém, který funguje sám.</p>
+            <div class="phase-detail__body">
+              <p>Cílem spolupráce není závislost. Cílem je, aby po jejím skončení fungovaly vaše vzorce a systémy autonomně — bez toho, aby bylo potřeba stálé vedení.</p>
+              <p>Ve čtvrté fázi konsolidujeme výsledky, dokumentujeme, co funguje, a nastavujeme mechanismy pro samostatné pokračování.</p>
+            </div>
+            <ul class="phase-detail__outputs">
+              <li>Dokumentace funkčních vzorců</li>
+              <li>Plán pro samostatné pokračování</li>
+              <li>Výstupní hodnocení</li>
+            </ul>
+          </div>
+        </li>
+
+      </ol>
+
+    </div>
+  </section>
+
+  <!-- What to expect -->
+  <section class="expect-section">
+    <div class="container">
+      <div class="expect-inner reveal">
+        <div class="expect-text">
+          <p class="label">Důležité</p>
+          <h2 class="expect-title">Co čekat a co nečekat</h2>
+          <p>Coaching není therapy a není mentoring. Neposkytuju odbornou psychologickou péči ani konkrétní obchodní nebo investiční doporučení.</p>
+          <p>Co ano: strukturovaná práce na myšlení, rozhodování a chování pod tlakem. Pro ty, kteří chtějí dlouhodobou změnu — ne rychlý impuls.</p>
+        </div>
+        <div class="expect-cta">
+          <a href="/konzultace" class="btn btn-primary">Začít první konzultací</a>
+          <a href="/spoluprace" class="btn btn-outline">Zobrazit formáty spolupráce →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .method-page {
+    padding-block: var(--section-pad);
+  }
+
+  .method-phases-detail {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    counter-reset: phases;
+    max-width: 840px;
+  }
+
+  .phase-detail {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 2.5rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--color-line-strong);
+    align-items: start;
+  }
+
+  .phase-detail:last-child { border-bottom: none; }
+
+  .phase-detail__num {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--color-blue-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-blue);
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+  }
+
+  .phase-detail__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .phase-detail__title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .phase-detail__lead {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-ink);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .phase-detail__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .phase-detail__body p {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: var(--line-height-body);
+  }
+
+  .phase-detail__outputs {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .phase-detail__outputs li {
+    font-size: var(--font-size-small);
+    color: var(--color-grey);
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .phase-detail__outputs li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-blue);
+    font-size: 12px;
+  }
+
+  /* Expect section */
+  .expect-section {
+    background: var(--color-ice);
+    padding-block: var(--section-pad);
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .expect-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+    align-items: center;
+    max-width: 960px;
+  }
+
+  .expect-text p.label { margin-bottom: 0.75rem; }
+
+  .expect-title {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .expect-text p {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: var(--line-height-body);
+    max-width: 52ch;
+  }
+
+  .expect-text p + p { margin-top: 0.75rem; }
+
+  .expect-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 220px;
+  }
+
+  .expect-cta .btn { justify-content: center; }
+
+  @media (max-width: 820px) {
+    .phase-detail { grid-template-columns: 1fr; gap: 1.25rem; }
+    .phase-detail__num { width: 40px; height: 40px; font-size: 0.9rem; }
+
+    .expect-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .expect-cta { flex-direction: row; flex-wrap: wrap; }
+  }
+</style>

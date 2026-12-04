@@ -1,0 +1,212 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { getCollection } from 'astro:content';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<PageLayout
+  title="Spolupráce | Ondřej Malý — Performance Coach"
+  description="Tři formáty spolupráce: jednorázová konzultace, 1:1 coaching nebo intenzivní program. Vyberte co sedí vaší situaci."
+>
+  <PageHero
+    label="Spolupráce"
+    title="Jak můžeme pracovat"
+    sub="Tři formáty. Každý pro jinou situaci. Všechny začínají konzultací, kde zjistíme, co dává smysl."
+  />
+
+  <section class="programs-page">
+    <div class="container">
+      <ol class="programs-list" role="list">
+        {programs.map((p, i) => (
+          <li class="program-detail" id={p.data.name === 'Konzultace' ? 'konzultace' : p.data.name === '1:1 Coaching' ? 'coaching' : 'intenzivni'}>
+            <div class="program-detail__header reveal">
+              <div class="program-detail__meta">
+                <p class="label">{p.data.name}</p>
+                {p.data.duration && <span class="program-detail__duration">{p.data.duration}</span>}
+              </div>
+              <h2 class="program-detail__tagline">{p.data.tagline}</h2>
+            </div>
+
+            <div class="program-detail__body reveal" data-delay="80">
+              <ul class="program-features">
+                {p.data.features.map((f) => (
+                  <li>{f}</li>
+                ))}
+              </ul>
+
+              <div class="program-detail__price-cta">
+                <div class="program-detail__price-wrap">
+                  <span class="program-detail__price">{p.data.price}</span>
+                  {p.data.priceNote && <span class="program-detail__price-note">{p.data.priceNote}</span>}
+                </div>
+                <a href="/konzultace" class="btn btn-primary">{p.data.cta}</a>
+              </div>
+            </div>
+
+          </li>
+        ))}
+      </ol>
+
+      <!-- FAQ o ceně -->
+      <div class="price-note reveal">
+        <p><strong>Ceny za coaching jsou individuální</strong> a závisí na rozsahu a délce spolupráce. Konzultace je pevná cena. Ostatní formáty nastavujeme na první schůzce.</p>
+        <a href="/caste-dotazy" class="text-link">Nejčastější otázky →</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .programs-page {
+    padding-block: var(--section-pad);
+  }
+
+  .programs-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    max-width: 840px;
+  }
+
+  .program-detail {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+
+  .program-detail:last-of-type { border-bottom: none; }
+
+  .program-detail__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin-bottom: 2rem;
+  }
+
+  .program-detail__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .program-detail__duration {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 100px;
+  }
+
+  .program-detail__tagline {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  .program-detail__body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .program-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .program-features li {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .program-features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-blue-light);
+    font-size: 0.9em;
+  }
+
+  .program-detail__price-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-end;
+    min-width: 200px;
+  }
+
+  .program-detail__price-wrap {
+    text-align: right;
+  }
+
+  .program-detail__price {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    line-height: 1.1;
+  }
+
+  .program-detail__price-note {
+    display: block;
+    font-size: 13px;
+    color: var(--color-grey);
+    margin-top: 0.25rem;
+  }
+
+  .price-note {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .price-note strong { color: var(--color-ink); font-weight: 500; }
+
+  .price-note p {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: 1.6;
+  }
+
+  .text-link {
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    color: var(--color-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: gap var(--dur-fast) var(--ease);
+  }
+
+  .text-link:hover { gap: 0.5rem; }
+
+  @media (max-width: 700px) {
+    .program-detail__body {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .program-detail__price-cta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .program-detail__price-wrap { text-align: left; }
+  }
+</style>

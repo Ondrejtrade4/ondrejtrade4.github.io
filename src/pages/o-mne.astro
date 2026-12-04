@@ -1,0 +1,212 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="O mně | Ondřej Malý — Performance Coach"
+  description="Kdo jsem a proč se věnuji performance coachingu. Pracuji s tradery, sportovci a podnikateli na konzistentním výkonu pod tlakem."
+>
+  <PageHero
+    label="O mně"
+    title="Výkon jako disciplína, ne talent"
+    sub="Pomáhám lidem, kteří vědí, co chtít — ale pod tlakem to nedodrží. Ne motivací, ale strukturou."
+  />
+
+  <section class="about-page">
+    <div class="container about-page__grid">
+
+      <!-- Main text -->
+      <div class="about-page__text">
+
+        <div class="about-block reveal">
+          <h2 class="about-block__title">Jak to začalo</h2>
+          <p>Performance coaching jsem nezačal studovat jako teorii. Začal jsem ho žít jako problém. Zjistil jsem, že výkon není o schopnostech — je o tom, co se děje v hlavě v momentě, kdy záleží.</p>
+          <p>Sledoval jsem lidi s výjimečnými dovednostmi, jak ztrácejí přehled v kritických momentech. Tradeři, kteří vědí svoji strategii zpaměti, ale porušují ji pod tlakem. Sportovci, kteří trénují výborně, ale v závodě nehrají to, co umí. Podnikatelé, kteří odkládají klíčová rozhodnutí, protože mají příliš variant.</p>
+          <p>Nejde o motivaci ani sebevědomí. Jde o to, jak funguje mysl pod tlakem — a to se dá systematicky měnit.</p>
+        </div>
+
+        <div class="about-block reveal" data-delay="80">
+          <h2 class="about-block__title">Jak pracuji</h2>
+          <p>Každá spolupráce začíná diagnostikou — ne obecnou, ale konkrétní. Chci vědět přesně, kde se výkon ztrácí a proč. Pak nastavujeme strukturu: cíle, které jsou měřitelné, a cestu, která má smysl.</p>
+          <p>Neslibuji rychlé výsledky. Slibuji poctivou práci, zpětnou vazbu a korekci kurzu, když se to potřebuje. Výsledky, které ze spolupráce vzejdou, musí vydržet i bez mé přítomnosti.</p>
+        </div>
+
+        <div class="about-block reveal" data-delay="160">
+          <h2 class="about-block__title">S kým pracuji</h2>
+          <ul class="about-list">
+            <li><strong>Tradeři a obchodníci</strong> — kteří mají systém, ale pod tlakem ho nedodržují</li>
+            <li><strong>Sportovci</strong> — kteří trénují výborně, ale v závodě nehrají na svoji úroveň</li>
+            <li><strong>Podnikatelé a manažeři</strong> — kteří nesou odpovědnost za výsledky bez záruky výsledku</li>
+            <li><strong>Lidé, kteří chtějí konzistentní výkon</strong> — ne jen dobré dny</li>
+          </ul>
+        </div>
+
+        <div class="about-block reveal" data-delay="240">
+          <h2 class="about-block__title">Co nedělám</h2>
+          <p>Nedávám obecné rady. Nepracuji motivací. Neslibuji, že vás "nastartuju" — to by vydrželo týden. Výsledky přicházejí z konzistentní práce, ne z jednorázového impulzu.</p>
+          <p>Pokud hledáte rychlou injekci sebedůvěry nebo inspiraci na pódiu, spolupráce pravděpodobně nebude fungovat. Pokud hledáte systém, který funguje i v těžkých dnech — mluvme.</p>
+        </div>
+
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="about-page__aside">
+        <div class="about-aside-box reveal">
+          <h3 class="about-aside-box__title">Oblasti spolupráce</h3>
+          <ul class="about-aside-list">
+            <li><a href="/oblasti/trading">Trading &amp; obchodování</a></li>
+            <li><a href="/oblasti/sport">Sport &amp; závodní výkon</a></li>
+            <li><a href="/oblasti/podnikani">Podnikání &amp; vedení</a></li>
+            <li><a href="/oblasti/osobni-vykon">Osobní výkon &amp; disciplína</a></li>
+          </ul>
+        </div>
+
+        <div class="about-aside-box reveal" data-delay="100">
+          <h3 class="about-aside-box__title">Formáty spolupráce</h3>
+          <ul class="about-aside-list">
+            <li><a href="/spoluprace#konzultace">Jednorázová konzultace</a></li>
+            <li><a href="/spoluprace#coaching">1:1 Coaching (3 měsíce)</a></li>
+            <li><a href="/spoluprace#intenzivni">Intenzivní program</a></li>
+          </ul>
+        </div>
+
+        <div class="about-cta-box reveal" data-delay="200">
+          <p class="about-cta-box__text">Zjistěte, jestli spolupráce dává smysl. První konzultace je bez závazku.</p>
+          <a href="/konzultace" class="btn btn-primary">Rezervovat konzultaci</a>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .about-page {
+    padding-block: var(--section-pad);
+  }
+
+  .about-page__grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .about-page__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .about-block__title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin-bottom: 1rem;
+  }
+
+  .about-block p {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: var(--line-height-body);
+    max-width: 60ch;
+  }
+
+  .about-block p + p { margin-top: 0.875rem; }
+
+  .about-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .about-list li {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .about-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-blue-light);
+  }
+
+  .about-list strong { color: var(--color-ink); font-weight: 500; }
+
+  /* Aside */
+  .about-page__aside {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-aside-box {
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+  }
+
+  .about-aside-box__title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+    margin-bottom: 1rem;
+  }
+
+  .about-aside-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .about-aside-list li a {
+    font-size: var(--font-size-body);
+    color: var(--color-ink);
+    display: block;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .about-aside-list li:last-child a { border-bottom: none; }
+  .about-aside-list li a:hover { color: var(--color-blue); }
+
+  .about-cta-box {
+    background: var(--color-ink);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .about-cta-box__text {
+    font-size: var(--font-size-small);
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  .about-cta-box .btn { width: 100%; justify-content: center; }
+
+  @media (max-width: 900px) {
+    .about-page__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-page__aside {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,349 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Rezervovat konzultaci | Ondřej Malý — Performance Coach"
+  description="Rezervujte první konzultaci. 60 minut, online nebo osobně. Bez závazku — zjistíme, jestli spolupráce dává smysl."
+  showCta={false}
+>
+  <PageHero
+    label="Konzultace"
+    title="Začněme jednou konzultací"
+    sub="60 minut. Online nebo osobně. Mluvíme o vašich cílech a překážkách — bez závazku, bez prodejního tlaku."
+  />
+
+  <section class="consult-page">
+    <div class="container consult-grid">
+
+      <!-- Form column -->
+      <div class="consult-form-col">
+        <h2 class="consult-form-title">Napište mi</h2>
+        <p class="consult-form-sub">Vyplňte formulář a ozvu se do 48 hodin s návrhem termínu.</p>
+
+        <form class="contact-form" id="consult-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">Jméno a příjmení</label>
+              <input type="text" id="c-name" name="name" placeholder="Jan Novák" autocomplete="name" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-email">E-mail</label>
+              <input type="email" id="c-email" name="email" placeholder="jan@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="c-phone">Telefon (volitelně)</label>
+              <input type="tel" id="c-phone" name="phone" placeholder="+420 000 000 000" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="c-area">Oblast</label>
+            <select id="c-area" name="area">
+              <option value="">Vyberte oblast</option>
+              <option value="trading">Trading</option>
+              <option value="sport">Sport</option>
+              <option value="podnikani">Podnikání</option>
+              <option value="osobni-vykon">Osobní výkon</option>
+              <option value="other">Jiné</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="c-message">Co řešíte a čeho chcete dosáhnout?</label>
+            <textarea id="c-message" name="message" rows="5" placeholder="Popište v několika větách vaši situaci a co byste chtěli konzultací získat." required></textarea>
+          </div>
+
+          <div class="form-gdpr">
+            <p>Odesláním souhlasíte se zpracováním osobních údajů pro účely odpovědi. <a href="/gdpr">GDPR</a></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit">
+            <span class="form-submit__text">Odeslat zprávu</span>
+            <span class="form-submit__sending" aria-hidden="true">Odesílám...</span>
+          </button>
+
+          <div class="form-success" id="form-success" aria-live="polite" hidden>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 10l2.5 2.5 4.5-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Přijato. Ozvu se do 48 hodin.
+          </div>
+        </form>
+      </div>
+
+      <!-- Info column -->
+      <aside class="consult-info-col">
+        <div class="consult-info-box">
+          <h3 class="consult-info-title">Co konzultace obnáší</h3>
+          <ul class="consult-info-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>60 minut — online nebo osobně v Praze</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Rozebereme vaši konkrétní situaci</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Identifikujeme klíčový bod problému</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Doporučení dalšího postupu</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Záznam a materiály po setkání</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="consult-info-box">
+          <h3 class="consult-info-title">Přímý kontakt</h3>
+          <p class="consult-info-text">Preferujete přímý kontakt? Napište mi e-mail nebo zavolejte.</p>
+          <a href="mailto:ondrej@ondrejmaly.cz" class="consult-contact-link">ondrej@ondrejmaly.cz</a>
+          <a href="tel:+420000000000" class="consult-contact-link consult-contact-link--phone">[PLACEHOLDER — doplnit číslo]</a>
+        </div>
+
+        <div class="consult-disclaimer">
+          <p>Coaching v oblasti tradingu se zaměřuje výhradně na psychologii a disciplínu. Neposkytuje investiční poradenství. <a href="/disclaimer">Celý disclaimer</a></p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+  const form = document.getElementById('consult-form') as HTMLFormElement | null;
+  const successMsg = document.getElementById('form-success');
+  const submitBtn = form?.querySelector('.form-submit') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.querySelector('.form-submit__text')?.setAttribute('hidden', '');
+      submitBtn.querySelector('.form-submit__sending')?.removeAttribute('hidden');
+    }
+
+    await new Promise((r) => setTimeout(r, 800));
+
+    form.style.display = 'none';
+    if (successMsg) successMsg.hidden = false;
+  });
+</script>
+
+<style>
+  .consult-page {
+    padding-block: var(--section-pad);
+  }
+
+  .consult-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  /* Form column */
+  .consult-form-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .consult-form-sub {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    height: 48px;
+    padding: 0 1rem;
+    border: 1.5px solid var(--color-line-strong);
+    border-radius: 10px;
+    font-size: var(--font-size-body);
+    font-family: inherit;
+    color: var(--color-ink);
+    background: var(--color-white);
+    outline: none;
+    transition: border-color var(--dur-fast) var(--ease);
+    width: 100%;
+  }
+
+  .form-group textarea {
+    height: auto;
+    padding: 0.875rem 1rem;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--color-blue);
+  }
+
+  .form-gdpr p {
+    font-size: 12px;
+    color: var(--color-grey);
+    line-height: 1.5;
+  }
+
+  .form-gdpr a {
+    color: var(--color-blue);
+  }
+
+  .form-submit {
+    height: 52px;
+    padding: 0 2rem;
+    align-self: flex-start;
+    position: relative;
+  }
+
+  .form-submit__sending { display: none; }
+  .form-submit[disabled] .form-submit__text { display: none; }
+  .form-submit[disabled] .form-submit__sending { display: block; }
+
+  .form-success {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    color: var(--color-blue);
+  }
+
+  /* Info column */
+  .consult-info-col {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .consult-info-box {
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+  }
+
+  .consult-info-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+    margin-bottom: 1rem;
+  }
+
+  .consult-info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .consult-info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  .consult-info-list li svg {
+    color: var(--color-blue);
+    flex-shrink: 0;
+    margin-top: 0.15em;
+  }
+
+  .consult-info-list li span {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: 1.5;
+  }
+
+  .consult-info-text {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .consult-contact-link {
+    display: block;
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    color: var(--color-blue);
+    padding: 0.375rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .consult-contact-link--phone { color: var(--color-ink); font-weight: 400; }
+
+  .consult-disclaimer {
+    padding: 1.25rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-card);
+  }
+
+  .consult-disclaimer p {
+    font-size: 12px;
+    color: var(--color-grey);
+    line-height: 1.6;
+  }
+
+  .consult-disclaimer a { color: var(--color-blue); }
+
+  @media (max-width: 900px) {
+    .consult-grid {
+      grid-template-columns: 1fr;
+    }
+    .consult-info-col {
+      position: static;
+    }
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

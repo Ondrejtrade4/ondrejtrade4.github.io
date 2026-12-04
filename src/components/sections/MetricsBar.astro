@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+const items = await getCollection('metrics');
+let metrics: { value: string; suffix: string; label: string }[] = [];
+if (items.length > 0) {
+  const data = items[0].data as { items?: { value: string; suffix: string; label: string }[] };
+  metrics = data.items ?? [];
+}
+---
+
+{metrics.length > 0 && (
+  <section class="metrics" aria-label="Klíčová čísla">
+    <div class="metrics__inner">
+      {metrics.map((m, i) => (
+        <div class="metrics__item reveal" data-delay={i * 80}>
+          <span
+            class="metrics__num"
+            data-target={m.value}
+            data-suffix={m.suffix}
+            aria-label={m.value + m.suffix}
+          >
+            {m.value}{m.suffix}
+          </span>
+          <span class="metrics__label">{m.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .metrics {
+    background: var(--color-ink);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .metrics__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding-inline: var(--container-gutter);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .metrics__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 2.75rem 2rem;
+    border-right: 1px solid var(--color-navy-line);
+    position: relative;
+  }
+
+  .metrics__item:last-child { border-right: none; }
+
+  .metrics__num {
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: #fff;
+    line-height: 1;
+  }
+
+  /* Blue accents: the suffix (+ or x) */
+  .metrics__num::after {
+    content: attr(data-suffix);
+    color: var(--color-blue);
+    font-size: 0.5em;
+    vertical-align: super;
+    margin-left: 1px;
+  }
+
+  .metrics__label {
+    font-size: var(--font-size-small);
+    color: var(--color-navy-muted);
+    font-weight: 500;
+    line-height: 1.35;
+    max-width: 14ch;
+  }
+
+  @media (max-width: 820px) {
+    .metrics__inner { grid-template-columns: repeat(2, 1fr); }
+    .metrics__item:nth-child(2) { border-right: none; }
+  }
+
+  @media (max-width: 480px) {
+    .metrics__inner { grid-template-columns: 1fr 1fr; }
+    .metrics__item { padding: 2rem 1.25rem; }
+  }
+</style>
+
+<script>
+  function easeOutExpo(t: number): number {
+    return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  const nums = document.querySelectorAll<HTMLElement>('.metrics__num');
+  if (!nums.length) { /* no-op */ }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target as HTMLElement;
+      const target = parseInt(el.dataset.target ?? '0', 10);
+      const suffix = el.dataset.suffix ?? '';
+      const duration = 1200;
+      const start = performance.now();
+
+      function frame(now: number) {
+        const progress = Math.min((now - start) / duration, 1);
+        const val = Math.round(easeOutExpo(progress) * target);
+        el.textContent = val + suffix;
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  nums.forEach((el) => io.observe(el));
+</script>

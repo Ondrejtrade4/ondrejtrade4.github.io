@@ -1,0 +1,182 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Sport coaching | Ondřej Malý — Performance Coach"
+  description="Mentální příprava pro sportovce. Podávejte v závodech to, co trénujete. Pracujeme na výkonu pod tlakem."
+>
+  <PageHero
+    label="Sport"
+    title="Fyzická příprava nestačí, když hlava zabrzdí"
+    sub="Výkon pod tlakem závodu je jiný než trénink. Pracujeme na tom, aby vaše tělo mohlo dělat to, co umí."
+  />
+
+  <section class="area-page">
+    <div class="container area-page__grid">
+
+      <div class="area-page__main">
+
+        <div class="area-block reveal">
+          <h2 class="area-block__title">Kdy sport coaching pomáhá</h2>
+          <ul class="area-list">
+            <li><strong>Závodní nervy, které mění výkon</strong> — trénujete skvěle, ale v závodě hrajete jinak</li>
+            <li><strong>Bloky ve výkonu</strong> — konkrétní pohyb nebo situace, kde se zastavíte</li>
+            <li><strong>Koncentrace pod tlakem</strong> — vnitřní hlas, který vám hovoří do rozhodujících momentů</li>
+            <li><strong>Návrat po zranění</strong> — psychologický aspekt, který fyzická rehabilitace nezachytí</li>
+            <li><strong>Konzistentní výkon napříč závody</strong> — ne jen dobré dny</li>
+          </ul>
+        </div>
+
+        <div class="area-block reveal" data-delay="80">
+          <h2 class="area-block__title">Jak pracujeme</h2>
+          <p>Většina sportovců trénuje fyzicky i takticky — ale málokdo trénuje hlavu. Přitom v momentě závodu rozhoduje právě ona. Pracujeme na konkrétních situacích, ne na obecné "mentalitě vítěze".</p>
+          <p>Identifikujeme přesně, kde vaše mysl intervenuje do výkonu, a nastavujeme nástroje, které fungují v reálném čase závodu — ne jen v klidu přípravy.</p>
+        </div>
+
+        <div class="area-block reveal" data-delay="160">
+          <h2 class="area-block__title">Pro jaké sporty</h2>
+          <p>Spolupracuji se sportovci z individuálních i kolektivních sportů. Klíčové je, aby váš výkon závisel na rozhodování a mentální stabilitě pod tlakem — to platí prakticky pro každý sport.</p>
+        </div>
+
+      </div>
+
+      <aside class="area-page__aside">
+        <div class="area-aside-cta reveal">
+          <p class="area-aside-cta__text">Zjistěte, jak mentální práce může zlepšit váš výkon v závodech. První konzultace je bez závazku.</p>
+          <a href="/konzultace" class="btn btn-primary">Rezervovat konzultaci</a>
+        </div>
+
+        <div class="area-aside-links reveal" data-delay="100">
+          <h3 class="area-aside-links__title">Další oblasti</h3>
+          <ul>
+            <li><a href="/oblasti/trading">Trading</a></li>
+            <li><a href="/oblasti/podnikani">Podnikání</a></li>
+            <li><a href="/oblasti/osobni-vykon">Osobní výkon</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .area-page { padding-block: var(--section-pad); }
+
+  .area-page__grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .area-page__main { display: flex; flex-direction: column; gap: 2.5rem; }
+
+  .area-block__title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin-bottom: 1rem;
+  }
+
+  .area-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .area-list li {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .area-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-blue-light);
+  }
+
+  .area-list strong { color: var(--color-ink); font-weight: 500; }
+
+  .area-block p {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: var(--line-height-body);
+    max-width: 60ch;
+  }
+
+  .area-block p + p { margin-top: 0.875rem; }
+
+  /* Aside */
+  .area-page__aside {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .area-aside-cta {
+    background: var(--color-ink);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .area-aside-cta__text {
+    font-size: var(--font-size-small);
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  .area-aside-cta .btn { justify-content: center; }
+
+  .area-aside-links {
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+  }
+
+  .area-aside-links__title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+    margin-bottom: 0.875rem;
+  }
+
+  .area-aside-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .area-aside-links ul li a {
+    font-size: var(--font-size-body);
+    color: var(--color-ink);
+    padding: 0.375rem 0;
+    display: block;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .area-aside-links ul li:last-child a { border-bottom: none; }
+  .area-aside-links ul li a:hover { color: var(--color-blue); }
+
+  @media (max-width: 820px) {
+    .area-page__grid { grid-template-columns: 1fr; }
+    .area-page__aside { position: static; }
+  }
+</style>

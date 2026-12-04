@@ -1,0 +1,243 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Kontakt | Ondřej Malý — Performance Coach"
+  description="Kontaktujte performance coacha Ondřeje Malého. E-mail, telefon, nebo rovnou rezervujte konzultaci."
+  showCta={false}
+>
+  <PageHero
+    label="Kontakt"
+    title="Ozvěte se"
+    sub="Odpovím do 48 hodin. Nejrychlejší způsob je e-mail nebo rovnou rezervace konzultace."
+  />
+
+  <section class="contact-page">
+    <div class="container contact-page__grid">
+
+      <!-- Contact info -->
+      <div class="contact-info">
+        <div class="contact-info-block">
+          <p class="contact-info-label">E-mail</p>
+          <a href="mailto:ondrej@ondrejmaly.cz" class="contact-info-value">ondrej@ondrejmaly.cz</a>
+        </div>
+        <div class="contact-info-block">
+          <p class="contact-info-label">Telefon</p>
+          <a href="tel:+420000000000" class="contact-info-value contact-info-value--placeholder">[PLACEHOLDER — doplnit číslo]</a>
+        </div>
+        <div class="contact-info-block">
+          <p class="contact-info-label">Lokace</p>
+          <p class="contact-info-value">Praha, ČR</p>
+          <p class="contact-info-note">Online setkání jsou možná kdekoli.</p>
+        </div>
+        <div class="contact-info-block">
+          <p class="contact-info-label">Dostupnost</p>
+          <p class="contact-info-value">Po–Pá 9:00–18:00</p>
+        </div>
+
+        <div class="contact-cta-bar">
+          <a href="/konzultace" class="btn btn-primary">Rezervovat konzultaci</a>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="contact-form-col">
+        <h2 class="contact-form-title">Napište zprávu</h2>
+
+        <form class="contact-form" id="contact-form-main" novalidate>
+          <div class="form-group">
+            <label for="k-name">Jméno</label>
+            <input type="text" id="k-name" name="name" placeholder="Jan Novák" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="k-email">E-mail</label>
+            <input type="email" id="k-email" name="email" placeholder="jan@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="k-area">Oblast</label>
+            <select id="k-area" name="area">
+              <option value="">Vyberte oblast (volitelně)</option>
+              <option value="trading">Trading</option>
+              <option value="sport">Sport</option>
+              <option value="podnikani">Podnikání</option>
+              <option value="osobni-vykon">Osobní výkon</option>
+              <option value="other">Jiné</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="k-message">Zpráva</label>
+            <textarea id="k-message" name="message" rows="5" placeholder="Co řešíte?" required></textarea>
+          </div>
+          <div class="form-gdpr">
+            <p>Odesláním souhlasíte se zpracováním osobních údajů. <a href="/gdpr">GDPR</a></p>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Odeslat zprávu
+          </button>
+          <div class="form-success" id="contact-success" aria-live="polite" hidden>
+            Přijato. Ozvu se do 48 hodin.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+  const form = document.getElementById('contact-form-main') as HTMLFormElement | null;
+  const successMsg = document.getElementById('contact-success');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    if (btn) { btn.disabled = true; btn.textContent = 'Odesílám...'; }
+
+    await new Promise((r) => setTimeout(r, 600));
+
+    form.style.display = 'none';
+    if (successMsg) successMsg.hidden = false;
+  });
+</script>
+
+<style>
+  .contact-page {
+    padding-block: var(--section-pad);
+    padding-bottom: calc(var(--section-pad) * 1.5);
+  }
+
+  .contact-page__grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: clamp(3rem, 7vw, 8rem);
+    align-items: start;
+  }
+
+  /* Info */
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 0.5rem;
+  }
+
+  .contact-info-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+    margin-bottom: 0.375rem;
+  }
+
+  .contact-info-value {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-ink);
+    font-weight: 400;
+    line-height: 1.3;
+    display: block;
+  }
+
+  a.contact-info-value { color: var(--color-blue); }
+  a.contact-info-value:hover { text-decoration: underline; }
+
+  .contact-info-value--placeholder { color: var(--color-grey); font-size: var(--font-size-body); }
+
+  .contact-info-note {
+    font-size: 13px;
+    color: var(--color-grey);
+    margin-top: 0.25rem;
+    line-height: 1.5;
+  }
+
+  .contact-cta-bar { margin-top: 0.5rem; }
+
+  /* Form */
+  .contact-form-title {
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 600px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    height: 48px;
+    padding: 0 1rem;
+    border: 1.5px solid var(--color-line-strong);
+    border-radius: 10px;
+    font-size: var(--font-size-body);
+    font-family: inherit;
+    color: var(--color-ink);
+    background: var(--color-white);
+    outline: none;
+    transition: border-color var(--dur-fast) var(--ease);
+    width: 100%;
+  }
+
+  .form-group textarea {
+    height: auto;
+    padding: 0.875rem 1rem;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--color-blue);
+  }
+
+  .form-gdpr p {
+    font-size: 12px;
+    color: var(--color-grey);
+    line-height: 1.5;
+  }
+
+  .form-gdpr a { color: var(--color-blue); }
+
+  .form-success {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    color: var(--color-blue);
+  }
+
+  @media (max-width: 820px) {
+    .contact-page__grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Obchodní podmínky | Ondřej Malý"
+  description="Obchodní podmínky pro coaching služby Ondřeje Malého."
+  showCta={false}
+>
+  <PageHero
+    label="Právní dokumenty"
+    title="Obchodní podmínky"
+    sub="Podmínky poskytování coachingových služeb."
+  />
+
+  <section class="legal-page">
+    <div class="container legal-page__inner">
+      <div class="legal-content">
+
+        <h2>Poskytovatel služeb</h2>
+        <p>Ondřej Malý, IČO: [PLACEHOLDER], adresa: [PLACEHOLDER].</p>
+        <p>Kontakt: <a href="mailto:ondrej@ondrejmaly.cz">ondrej@ondrejmaly.cz</a></p>
+
+        <h2>Předmět smlouvy</h2>
+        <p>Tyto obchodní podmínky se vztahují na poskytování coachingových služeb zaměřených na výkon, psychologii a rozhodování. Coaching není terapie, psychologická péče ani investiční poradenství.</p>
+
+        <h2>Objednávka a rezervace</h2>
+        <p>Konzultaci lze rezervovat prostřednictvím formuláře na tomto webu nebo e-mailem. Závazná objednávka vzniká potvrzením termínu e-mailem.</p>
+
+        <h2>Cena a platba</h2>
+        <p>Cena konzultace: [PLACEHOLDER — doplnit]. Cena pravidelného coachingu a intenzivních programů se nastavuje individuálně na základě rozsahu spolupráce.</p>
+        <p>Platba probíhá převodem na bankovní účet před prvním setkáním, pokud není dohodnuto jinak.</p>
+
+        <h2>Storno podmínky</h2>
+        <p>Zrušení konzultace je možné bezplatně nejpozději 24 hodin před dohodnutým termínem. Při pozdějším zrušení se konzultace považuje za uskutečněnou a cena se nevrací.</p>
+
+        <h2>Mlčenlivost</h2>
+        <p>Veškeré informace sdělené v průběhu coachingové spolupráce jsou důvěrné. Poskytovatel se zavazuje k mlčenlivosti vůči třetím stranám.</p>
+
+        <h2>Odpovědnost</h2>
+        <p>Poskytovatel nenese odpovědnost za výsledky obchodování na finančních trzích ani za jakékoli finanční ztráty. Coaching se zaměřuje výhradně na psychologické a behaviorální aspekty výkonu.</p>
+
+        <h2>Rozhodné právo</h2>
+        <p>Tyto obchodní podmínky se řídí právem České republiky.</p>
+
+        <p class="legal-note">Tento dokument je v procesu finalizace. Pro ostrou verzi prosím kontaktujte správce nebo nechte zpracovat právníkem.</p>
+
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .legal-page { padding-block: var(--section-pad); }
+  .legal-page__inner { max-width: 780px; }
+  .legal-content { display: flex; flex-direction: column; gap: 0; }
+  .legal-content h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; color: var(--color-ink); margin-top: 2.5rem; margin-bottom: 0.875rem; }
+  .legal-content h2:first-child { margin-top: 0; }
+  .legal-content p, .legal-content li { font-size: var(--font-size-body); color: var(--color-grey); line-height: var(--line-height-body); }
+  .legal-content p + p { margin-top: 0.75rem; }
+  .legal-content a { color: var(--color-blue); }
+  .legal-content ul { margin-top: 0.75rem; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.375rem; }
+  .legal-note { margin-top: 2.5rem !important; padding: 1.25rem 1.5rem; background: var(--color-ice); border-radius: var(--radius-card); font-size: 13px !important; }
+</style>

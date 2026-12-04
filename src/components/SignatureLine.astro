@@ -1,0 +1,108 @@
+---
+interface Props {
+  class?: string;
+  width?: number;
+  height?: number;
+  color?: string;
+  strokeWidth?: number;
+  animate?: boolean;
+  id?: string;
+}
+
+const {
+  class: cls = '',
+  width = 800,
+  height = 48,
+  color = 'currentColor',
+  strokeWidth = 1.5,
+  animate = true,
+  id = `sig-${Math.random().toString(36).slice(2, 7)}`,
+} = Astro.props;
+---
+
+<svg
+  class:list={['sig-line', cls]}
+  viewBox={`0 0 ${width} ${height}`}
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+  data-sig-animate={animate ? 'true' : 'false'}
+  data-sig-id={id}
+  style="display:block;width:100%;overflow:visible;"
+>
+  <path
+    id={id}
+    stroke={color}
+    stroke-width={strokeWidth}
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d=""
+  />
+</svg>
+
+<script>
+  function buildPath(width: number, height: number, progress: number): string {
+    const cy = height / 2
+    const n = 120
+    const points: string[] = []
+
+    for (let i = 0; i <= n; i++) {
+      const t = i / n
+      const x = t * width
+
+      // Position-based amplitude: high on left, zero on right
+      const positionalAmp = 16 * Math.pow(Math.max(0, 1 - t), 1.6)
+
+      // Chaos residual: present at start, gone when fully settled
+      const chaosMultiplier = 1 - easeOutExpo(progress)
+      const chaosAmp = 18 * chaosMultiplier * (1 - t * 0.4)
+
+      const totalAmp = positionalAmp + Math.max(0, chaosAmp)
+
+      // Use two superimposed frequencies for organic feel
+      const phase1 = t * Math.PI * 14
+      const phase2 = t * Math.PI * 7 + Math.PI * 0.4
+      const y = cy + totalAmp * (Math.sin(phase1) * 0.65 + Math.sin(phase2) * 0.35)
+
+      points.push(`${x.toFixed(1)},${y.toFixed(1)}`)
+    }
+
+    return `M ${points.join(' L ')}`
+  }
+
+  function easeOutExpo(t: number): number {
+    return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)
+  }
+
+  function initSignatureLine(svg: SVGElement) {
+    const pathEl = svg.querySelector('path')
+    if (!pathEl) return
+
+    const vb = svg.getAttribute('viewBox')?.split(' ').map(Number) ?? [0, 0, 800, 48]
+    const w = vb[2]
+    const h = vb[3]
+    const shouldAnimate = svg.dataset.sigAnimate === 'true'
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!shouldAnimate || reduced) {
+      pathEl.setAttribute('d', buildPath(w, h, 1))
+      return
+    }
+
+    // Start fully chaotic, settle over 1200ms
+    const duration = 1200
+    const start = performance.now()
+
+    function frame(now: number) {
+      const elapsed = now - start
+      const rawT = Math.min(elapsed / duration, 1)
+      pathEl!.setAttribute('d', buildPath(w, h, rawT))
+      if (rawT < 1) requestAnimationFrame(frame)
+    }
+
+    // Slight delay so page has painted before animation starts
+    setTimeout(() => requestAnimationFrame(frame), 100)
+  }
+
+  document.querySelectorAll<SVGElement>('.sig-line').forEach(initSignatureLine)
+</script>

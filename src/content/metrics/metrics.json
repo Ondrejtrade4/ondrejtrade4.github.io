@@ -1,0 +1,6 @@
+[
+  { "id": "clients", "label": "spokojených klientů", "value": 120, "suffix": "+", "order": 1 },
+  { "id": "years", "label": "let praxe", "value": 8, "suffix": "", "order": 2 },
+  { "id": "hours", "label": "hodin coachingu", "value": 2400, "suffix": "+", "order": 3 },
+  { "id": "areas", "label": "oblasti výkonu", "value": 4, "suffix": "", "order": 4 }
+]

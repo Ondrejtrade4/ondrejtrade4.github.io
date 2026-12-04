@@ -1,0 +1,46 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Články | Ondřej Malý — Performance Coach"
+  description="Články o performance coachingu, psychologii výkonu a práci s myslí pod tlakem."
+  noindex={true}
+>
+  <PageHero
+    label="Obsah"
+    title="Články a postřehy"
+    sub="Myšlenky o výkonu, disciplíně a práci s hlavou. Zatím připravujeme."
+  />
+
+  <section class="articles-page">
+    <div class="container">
+      <div class="articles-empty reveal">
+        <p>Sekce s články se připravuje. Zatím se podívejte na <a href="/caste-dotazy">časté otázky</a> nebo si <a href="/konzultace">rezervujte konzultaci</a>.</p>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .articles-page {
+    padding-block: var(--section-pad);
+    min-height: 30vh;
+  }
+
+  .articles-empty {
+    max-width: 480px;
+  }
+
+  .articles-empty p {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-grey);
+    line-height: 1.6;
+  }
+
+  .articles-empty a {
+    color: var(--color-blue);
+    font-weight: 500;
+  }
+</style>

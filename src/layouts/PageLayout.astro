@@ -1,0 +1,31 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/nav/Nav.astro';
+import Footer from '../components/Footer.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  showCta?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  showCta = true,
+} = Astro.props;
+---
+
+<BaseLayout {title} {description} {canonical} {noindex}>
+  <Nav />
+  <main id="main-content">
+    <slot />
+  </main>
+  {showCta && <FinalCta />}
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,129 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Coaching pro podnikatele | Ondřej Malý — Performance Coach"
+  description="Coaching pro podnikatele a manažery. Rozhodujte se jasně, nesete odpovědnost bez paralýzy. Sám sobě největší brzdou — to se dá změnit."
+>
+  <PageHero
+    label="Podnikání"
+    title="Sám sobě největší brzdou"
+    sub="Podnikání přináší tlak rozhodování bez záruky výsledku. Pracujeme na jasnosti, aby rozhodnutí vycházela z dat, ne ze strachu."
+  />
+
+  <section class="area-page">
+    <div class="container area-page__grid">
+
+      <div class="area-page__main">
+
+        <div class="area-block reveal">
+          <h2 class="area-block__title">Kde podnikatelé uvíznou</h2>
+          <ul class="area-list">
+            <li><strong>Analytická paralýza</strong> — příliš dat, příliš variant, žádné rozhodnutí</li>
+            <li><strong>Odkládání klíčových rozhodnutí</strong> — víte, co byste měli udělat, ale neděláte to</li>
+            <li><strong>Reaktivní místo proaktivní práce</strong> — celé dny řešíte, co přišlo, ne co potřebujete</li>
+            <li><strong>Pocit izolace na vrcholu</strong> — odpovědnost, kterou nelze sdílet s týmem</li>
+            <li><strong>Přechod z operativy do strategie</strong> — firmu jde, ale vás to nevede tam, kde chcete být</li>
+          </ul>
+        </div>
+
+        <div class="area-block reveal" data-delay="80">
+          <h2 class="area-block__title">Jak pracujeme</h2>
+          <p>Podnikatelé a manažeři nesou odpovědnost za výsledky, které závisejí na lidech a okolnostech, které nemohou plně kontrolovat. To je specifická psychologická zátěž.</p>
+          <p>Pracujeme na rozhodovacích procesech, hodnotách, které stojí za rozhodnutími, a na schopnosti nést odpovědnost bez paralýzy nebo vyhoření. Konkrétní, na vaší situaci.</p>
+        </div>
+
+        <div class="area-block reveal" data-delay="160">
+          <h2 class="area-block__title">Pro koho</h2>
+          <p>Zakladatelé a co-founderové, CEOs a senior manažeři, solopodnikatelé, kteří rostou — každý nese jinou formu tlaku. Spolupráce se přizpůsobuje vašemu profilu.</p>
+        </div>
+
+      </div>
+
+      <aside class="area-page__aside">
+        <div class="area-aside-cta reveal">
+          <p class="area-aside-cta__text">Mluvme o tom, kde uvíznete. První konzultace je bez závazku.</p>
+          <a href="/konzultace" class="btn btn-primary">Rezervovat konzultaci</a>
+        </div>
+
+        <div class="area-aside-links reveal" data-delay="100">
+          <h3 class="area-aside-links__title">Další oblasti</h3>
+          <ul>
+            <li><a href="/oblasti/trading">Trading</a></li>
+            <li><a href="/oblasti/sport">Sport</a></li>
+            <li><a href="/oblasti/osobni-vykon">Osobní výkon</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .area-page { padding-block: var(--section-pad); }
+
+  .area-page__grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .area-page__main { display: flex; flex-direction: column; gap: 2.5rem; }
+
+  .area-block__title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin-bottom: 1rem;
+  }
+
+  .area-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .area-list li {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .area-list li::before { content: '—'; position: absolute; left: 0; color: var(--color-blue-light); }
+  .area-list strong { color: var(--color-ink); font-weight: 500; }
+
+  .area-block p {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: var(--line-height-body);
+    max-width: 60ch;
+  }
+
+  .area-block p + p { margin-top: 0.875rem; }
+
+  .area-page__aside { position: sticky; top: 120px; display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .area-aside-cta { background: var(--color-ink); border-radius: var(--radius-card); padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .area-aside-cta__text { font-size: var(--font-size-small); color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .area-aside-cta .btn { justify-content: center; }
+
+  .area-aside-links { background: var(--color-ice); border-radius: var(--radius-card); padding: 1.5rem; }
+  .area-aside-links__title { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-grey); margin-bottom: 0.875rem; }
+  .area-aside-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.375rem; }
+  .area-aside-links ul li a { font-size: var(--font-size-body); color: var(--color-ink); padding: 0.375rem 0; display: block; border-bottom: 1px solid rgba(0,0,0,0.06); transition: color var(--dur-fast) var(--ease); }
+  .area-aside-links ul li:last-child a { border-bottom: none; }
+  .area-aside-links ul li a:hover { color: var(--color-blue); }
+
+  @media (max-width: 820px) {
+    .area-page__grid { grid-template-columns: 1fr; }
+    .area-page__aside { position: static; }
+  }
+</style>

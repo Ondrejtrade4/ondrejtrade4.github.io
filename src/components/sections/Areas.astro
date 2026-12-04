@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+import { cs } from '../../i18n/cs';
+const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const { sections } = cs;
+---
+
+<section id="areas" class="areas section--dark" aria-labelledby="areas-heading">
+  <div class="container">
+
+    <div class="areas__header reveal">
+      <p class="label">{sections.areas.label}</p>
+      <h2 id="areas-heading" class="areas__heading">{sections.areas.title}</h2>
+    </div>
+
+    <div class="areas__list">
+      {areas.map((area, i) => (
+        <a
+          href={area.data.href}
+          class="areas__row reveal"
+          data-delay={i * 60}
+          aria-label={area.data.title}
+        >
+          <div class="areas__row-num" aria-hidden="true">0{i + 1}</div>
+          <div class="areas__row-main">
+            <h3 class="areas__row-title">{area.data.title}</h3>
+            <p class="areas__row-tagline">{area.data.tagline}</p>
+          </div>
+          <div class="areas__row-outcome">
+            <p class="areas__outcome-label">Výsledek</p>
+            <p class="areas__outcome-text">{area.data.outcome}</p>
+          </div>
+          <div class="areas__row-arrow" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M4 11h14M11 5l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .areas {
+    padding-block: var(--section-pad);
+    background: var(--color-ink);
+  }
+
+  .areas__header {
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .areas__heading {
+    font-size: clamp(22px, 3vw, 40px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #fff;
+    max-width: 480px;
+  }
+
+  /* Rows */
+  .areas__list {
+    border-top: 1px solid rgba(255,255,255,0.10);
+  }
+
+  .areas__row {
+    display: grid;
+    grid-template-columns: 56px 1fr 1fr 40px;
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none;
+    transition: background var(--dur-fast) var(--ease), padding-inline var(--dur-fast) var(--ease);
+    border-radius: 12px;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  .areas__row:hover {
+    background: rgba(255,255,255,0.04);
+    padding-inline: 2rem;
+  }
+
+  /* Number */
+  .areas__row-num {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(143,184,222,0.60);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    padding-top: 0.15em;
+  }
+
+  /* Main: title + tagline */
+  .areas__row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .areas__row-title {
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #fff;
+    line-height: 1.15;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .areas__row:hover .areas__row-title {
+    color: var(--color-blue-light);
+  }
+
+  .areas__row-tagline {
+    font-size: var(--font-size-small);
+    color: rgba(255,255,255,0.78);
+    line-height: 1.45;
+    max-width: 36ch;
+  }
+
+  /* Outcome column */
+  .areas__row-outcome {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .areas__outcome-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(143,184,222,0.85);
+    max-width: none;
+  }
+
+  .areas__outcome-text {
+    font-size: var(--font-size-small);
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    max-width: 42ch;
+  }
+
+  /* Arrow */
+  .areas__row-arrow {
+    color: rgba(255,255,255,0.25);
+    justify-self: end;
+    transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+
+  .areas__row:hover .areas__row-arrow {
+    color: var(--color-blue-light);
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 860px) {
+    .areas__row {
+      grid-template-columns: 36px 1fr 40px;
+      gap: 1.25rem;
+    }
+    .areas__row-outcome { display: none; }
+  }
+
+  @media (max-width: 520px) {
+    .areas__row {
+      grid-template-columns: 1fr 32px;
+      gap: 1rem;
+    }
+    .areas__row-num { display: none; }
+    .areas__row-arrow { color: rgba(255,255,255,0.35); }
+  }
+</style>

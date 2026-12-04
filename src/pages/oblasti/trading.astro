@@ -1,0 +1,201 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Trading coaching | Ondřej Malý — Performance Coach"
+  description="Performance coaching pro tradery. Pracujeme na disciplíně, emocionální regulaci a konzistenci. Není to investiční poradenství — je to práce s hlavou."
+>
+  <PageHero
+    label="Trading"
+    title="Ztráty z emocí, ne ze strategie"
+    sub="Obchodníci se ztrácejí ne proto, že nemají systém. Ztrácejí se, protože pod tlakem ho nevydrží dodržovat."
+  />
+
+  <section class="area-page">
+    <div class="container area-page__grid">
+
+      <div class="area-page__main">
+
+        <div class="area-block reveal">
+          <h2 class="area-block__title">Kde trading coaching pomáhá</h2>
+          <ul class="area-list">
+            <li><strong>Porušování vlastního plánu</strong> — víte, co máte dělat, ale pod tlakem to neděláte</li>
+            <li><strong>Revenge trading</strong> — po ztrátě obchodujete jinak než normálně</li>
+            <li><strong>Overcautious behavior</strong> — dobrá příležitost, ale nemůžete zmáčknout tlačítko</li>
+            <li><strong>Overtrading</strong> — obchodujete i tehdy, kdy nemáte</li>
+            <li><strong>Psychologické setmívání po ztrátovém dni</strong> — ztráta přesahuje obchod</li>
+          </ul>
+        </div>
+
+        <div class="area-block reveal" data-delay="80">
+          <h2 class="area-block__title">Jak pracujeme</h2>
+          <p>Každý trader má jiný profil. Někdo selhává v risk managementu, jiný nemůže vstoupit do obchodu. Nejdřív zjistíme přesně, kde se váš výkon ztrácí — pak teprve nastavujeme práci.</p>
+          <p>Neslibuji výnosy ani výsledky obchodování. Slibuji, že budete schopni obchodovat podle vlastního plánu konzistentně — i v dnech, kdy to jde nejtíž.</p>
+        </div>
+
+        <div class="area-block reveal" data-delay="160">
+          <h2 class="area-block__title">Co to není</h2>
+          <p class="area-disclaimer">Coaching v oblasti tradingu se zaměřuje <strong>výhradně na psychologii, disciplínu a rozhodování</strong>. Neposkytuje investiční poradenství, nedoporučuje konkrétní obchody ani strategie. Obchodování na finančních trzích nese riziko ztráty kapitálu.</p>
+          <a href="/disclaimer" class="text-link">Celý disclaimer →</a>
+        </div>
+
+      </div>
+
+      <aside class="area-page__aside">
+        <div class="area-aside-cta reveal">
+          <p class="area-aside-cta__text">Zjistěme přesně, kde se váš výkon ztrácí. První konzultace je bez závazku.</p>
+          <a href="/konzultace" class="btn btn-primary">Rezervovat konzultaci</a>
+        </div>
+
+        <div class="area-aside-links reveal" data-delay="100">
+          <h3 class="area-aside-links__title">Další oblasti</h3>
+          <ul>
+            <li><a href="/oblasti/sport">Sport</a></li>
+            <li><a href="/oblasti/podnikani">Podnikání</a></li>
+            <li><a href="/oblasti/osobni-vykon">Osobní výkon</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .area-page { padding-block: var(--section-pad); }
+
+  .area-page__grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .area-page__main { display: flex; flex-direction: column; gap: 2.5rem; }
+
+  .area-block__title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin-bottom: 1rem;
+  }
+
+  .area-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .area-list li {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .area-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-blue-light);
+  }
+
+  .area-list strong { color: var(--color-ink); font-weight: 500; }
+
+  .area-block p {
+    font-size: var(--font-size-body);
+    color: var(--color-grey);
+    line-height: var(--line-height-body);
+    max-width: 60ch;
+  }
+
+  .area-block p + p { margin-top: 0.875rem; }
+
+  .area-disclaimer {
+    padding: 1.25rem 1.5rem;
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .area-disclaimer strong { color: var(--color-ink); font-weight: 500; }
+
+  .text-link {
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    color: var(--color-blue);
+    margin-top: 0.5rem;
+    display: inline-block;
+  }
+
+  /* Aside */
+  .area-page__aside {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .area-aside-cta {
+    background: var(--color-ink);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .area-aside-cta__text {
+    font-size: var(--font-size-small);
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  .area-aside-cta .btn { justify-content: center; }
+
+  .area-aside-links {
+    background: var(--color-ice);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+  }
+
+  .area-aside-links__title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+    margin-bottom: 0.875rem;
+  }
+
+  .area-aside-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .area-aside-links ul li a {
+    font-size: var(--font-size-body);
+    color: var(--color-ink);
+    padding: 0.375rem 0;
+    display: block;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .area-aside-links ul li:last-child a { border-bottom: none; }
+  .area-aside-links ul li a:hover { color: var(--color-blue); }
+
+  @media (max-width: 820px) {
+    .area-page__grid { grid-template-columns: 1fr; }
+    .area-page__aside { position: static; }
+  }
+</style>

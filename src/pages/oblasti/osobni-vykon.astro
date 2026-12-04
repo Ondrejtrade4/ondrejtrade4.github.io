@@ -1,0 +1,87 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+---
+
+<PageLayout
+  title="Osobní výkon | Ondřej Malý — Performance Coach"
+  description="Disciplína, která vydrží i bez motivace. Pracujeme na návycích a rozhodovacích procesech, které fungují konzistentně."
+>
+  <PageHero
+    label="Osobní výkon"
+    title="Disciplína, která vydrží i bez motivace"
+    sub="Motivace přichází a odchází. Systémy zůstávají. Pracujeme na rutinách, které fungují i v těžkých dnech."
+  />
+
+  <section class="area-page">
+    <div class="container area-page__grid">
+
+      <div class="area-page__main">
+
+        <div class="area-block reveal">
+          <h2 class="area-block__title">Kde osobní výkon selhává</h2>
+          <ul class="area-list">
+            <li><strong>Cíle, které se opakují rok za rokem</strong> — víte, co chcete, ale nedokážete to udržet</li>
+            <li><strong>Závislost na motivaci</strong> — fungujete skvěle, když jste "in the zone", ale bez ní ne</li>
+            <li><strong>Prokrastinace na důležitých věcech</strong> — urgentní vítězí nad důležitým</li>
+            <li><strong>Energie a focus management</strong> — velká práce v nesprávný čas, nebo přetížení</li>
+            <li><strong>Konzistence bez vyhoření</strong> — jak táhnout dlouhodobě bez kolapsu</li>
+          </ul>
+        </div>
+
+        <div class="area-block reveal" data-delay="80">
+          <h2 class="area-block__title">Jak pracujeme</h2>
+          <p>Osobní výkon není o vůli. Je o architektuře — jak jsou nastaveny vaše rutiny, rozhodovací procesy a prostředí. Vůle je nestabilní zdroj; systémy jsou stabilní.</p>
+          <p>Pracujeme na konkrétních oblastech, kde chcete výkon zlepšit, a nastavujeme strukturu, která funguje bez neustálého sebepřesvědčování.</p>
+        </div>
+
+        <div class="area-block reveal" data-delay="160">
+          <h2 class="area-block__title">Kdy to dává smysl</h2>
+          <p>Pokud máte jasnou oblast, kde chcete výkon zlepšit — ranní rutina, produktivita, emocionální regulace, rozhodování — a opakovaně narážíte na stejné překážky, může být právě struktura spolupráce to, co chybí.</p>
+        </div>
+
+      </div>
+
+      <aside class="area-page__aside">
+        <div class="area-aside-cta reveal">
+          <p class="area-aside-cta__text">Chcete systém, který funguje konzistentně? Mluvme o tom na první konzultaci.</p>
+          <a href="/konzultace" class="btn btn-primary">Rezervovat konzultaci</a>
+        </div>
+
+        <div class="area-aside-links reveal" data-delay="100">
+          <h3 class="area-aside-links__title">Další oblasti</h3>
+          <ul>
+            <li><a href="/oblasti/trading">Trading</a></li>
+            <li><a href="/oblasti/sport">Sport</a></li>
+            <li><a href="/oblasti/podnikani">Podnikání</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .area-page { padding-block: var(--section-pad); }
+  .area-page__grid { display: grid; grid-template-columns: 1fr 280px; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  .area-page__main { display: flex; flex-direction: column; gap: 2.5rem; }
+  .area-block__title { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; color: var(--color-ink); margin-bottom: 1rem; }
+  .area-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .area-list li { font-size: var(--font-size-body); color: var(--color-grey); padding-left: 1.25rem; position: relative; line-height: 1.5; }
+  .area-list li::before { content: '—'; position: absolute; left: 0; color: var(--color-blue-light); }
+  .area-list strong { color: var(--color-ink); font-weight: 500; }
+  .area-block p { font-size: var(--font-size-body); color: var(--color-grey); line-height: var(--line-height-body); max-width: 60ch; }
+  .area-block p + p { margin-top: 0.875rem; }
+  .area-page__aside { position: sticky; top: 120px; display: flex; flex-direction: column; gap: 1.5rem; }
+  .area-aside-cta { background: var(--color-ink); border-radius: var(--radius-card); padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .area-aside-cta__text { font-size: var(--font-size-small); color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .area-aside-cta .btn { justify-content: center; }
+  .area-aside-links { background: var(--color-ice); border-radius: var(--radius-card); padding: 1.5rem; }
+  .area-aside-links__title { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-grey); margin-bottom: 0.875rem; }
+  .area-aside-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.375rem; }
+  .area-aside-links ul li a { font-size: var(--font-size-body); color: var(--color-ink); padding: 0.375rem 0; display: block; border-bottom: 1px solid rgba(0,0,0,0.06); transition: color var(--dur-fast) var(--ease); }
+  .area-aside-links ul li:last-child a { border-bottom: none; }
+  .area-aside-links ul li a:hover { color: var(--color-blue); }
+  @media (max-width: 820px) { .area-page__grid { grid-template-columns: 1fr; } .area-page__aside { position: static; } }
+</style>

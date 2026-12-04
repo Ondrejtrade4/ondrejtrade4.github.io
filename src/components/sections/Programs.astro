@@ -1,0 +1,294 @@
+---
+import { getCollection } from 'astro:content';
+import { cs } from '../../i18n/cs';
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const { sections } = cs;
+---
+
+<section id="spoluprace" class="programs" aria-labelledby="programs-heading">
+  <div class="container">
+
+    <div class="programs__header reveal">
+      <p class="label">{sections.programs.label}</p>
+      <h2 id="programs-heading" class="programs__heading">{sections.programs.title}</h2>
+    </div>
+
+    <div class="programs__grid">
+      {programs.map((p, i) => (
+        <div class:list={['programs__card reveal', { 'programs__card--featured': p.data.featured }]} data-delay={i * 80}>
+
+          <div class="programs__card-head">
+            {p.data.duration && (
+              <span class="programs__duration">{p.data.duration}</span>
+            )}
+            <h3 class="programs__name">{p.data.name}</h3>
+            <p class="programs__tagline">{p.data.tagline}</p>
+          </div>
+
+          <ul class="programs__features" role="list">
+            {p.data.features.map((f: string) => (
+              <li>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 7l2.5 2.5 5.5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="programs__foot">
+            <div class="programs__price-row">
+              <span class="programs__price">{p.data.price}</span>
+              {p.data.priceNote && (
+                <span class="programs__price-note">{p.data.priceNote}</span>
+              )}
+            </div>
+            <a href="/konzultace" class:list={['btn programs__cta', p.data.featured ? 'btn-primary-inv' : 'btn-outline']}>
+              {p.data.cta}
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2.5 7h9M7.5 4l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <div class="programs__more reveal">
+      <a href="/spoluprace" class="programs__more-link">
+        Podrobný popis všech formátů spolupráce
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2.5 7h9M7.5 4l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .programs {
+    padding-block: var(--section-pad);
+    background: var(--color-ice);
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .programs__header {
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .programs__heading {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-heading);
+    letter-spacing: var(--letter-spacing-h2);
+    line-height: var(--line-height-h2);
+    color: var(--color-ink);
+  }
+
+  /* 3-col grid */
+  .programs__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  /* Base card */
+  .programs__card {
+    background: var(--color-white);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--dur-fast), box-shadow var(--dur-fast);
+    position: relative;
+  }
+
+  /* Top accent bar */
+  .programs__card::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: var(--color-ice-2);
+    flex-shrink: 0;
+  }
+
+  .programs__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(11,13,16,0.10);
+  }
+
+  /* Featured card — ink */
+  .programs__card--featured {
+    background: var(--color-ink);
+    border-color: transparent;
+    box-shadow: 0 8px 40px rgba(11,13,16,0.22);
+  }
+
+  .programs__card--featured::before {
+    background: var(--color-blue);
+  }
+
+  .programs__card--featured:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(11,13,16,0.30);
+  }
+
+  /* Card head */
+  .programs__card-head {
+    padding: 1.75rem 1.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .programs__duration {
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-blue);
+  }
+
+  .programs__card--featured .programs__duration {
+    color: var(--color-blue-light);
+  }
+
+  .programs__name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    line-height: 1.2;
+  }
+
+  .programs__card--featured .programs__name { color: #fff; }
+
+  .programs__tagline {
+    font-size: var(--font-size-small);
+    color: var(--color-grey);
+    line-height: 1.5;
+    max-width: none;
+  }
+
+  .programs__card--featured .programs__tagline { color: rgba(255,255,255,0.60); }
+
+  /* Features */
+  .programs__features {
+    padding: 1.25rem 1.75rem;
+    border-top: 1px solid var(--color-line-strong);
+    border-bottom: 1px solid var(--color-line-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    flex: 1;
+  }
+
+  .programs__card--featured .programs__features {
+    border-color: rgba(255,255,255,0.10);
+  }
+
+  .programs__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: var(--font-size-small);
+    color: var(--color-grey);
+    line-height: 1.5;
+  }
+
+  .programs__card--featured .programs__features li {
+    color: rgba(255,255,255,0.75);
+  }
+
+  .programs__features svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--color-blue);
+  }
+
+  .programs__card--featured .programs__features svg {
+    color: var(--color-blue-light);
+  }
+
+  /* Foot */
+  .programs__foot {
+    padding: 1.25rem 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .programs__price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .programs__price {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    line-height: 1;
+  }
+
+  .programs__card--featured .programs__price { color: #fff; }
+
+  .programs__price-note {
+    font-size: 12px;
+    color: var(--color-grey-light);
+    max-width: none;
+  }
+
+  .programs__card--featured .programs__price-note { color: rgba(255,255,255,0.45); }
+
+  .programs__cta {
+    height: 44px;
+    padding: 0 1.25rem;
+    font-size: 14px;
+    justify-content: space-between;
+  }
+
+  /* Inverted btn for dark card */
+  .btn-primary-inv {
+    background: #fff;
+    color: var(--color-ink);
+    border: none;
+  }
+  .btn-primary-inv:hover {
+    background: var(--color-ice);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(255,255,255,0.20);
+  }
+
+  /* More link */
+  .programs__more {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  .programs__more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    color: var(--color-blue);
+    transition: gap var(--dur-fast) var(--ease);
+  }
+
+  .programs__more-link:hover { gap: 0.75rem; }
+
+  @media (max-width: 860px) {
+    .programs__grid {
+      grid-template-columns: 1fr;
+      max-width: 440px;
+    }
+  }
+</style>

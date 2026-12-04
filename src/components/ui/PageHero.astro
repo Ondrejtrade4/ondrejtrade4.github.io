@@ -1,0 +1,77 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  sub?: string;
+  dark?: boolean;
+}
+
+const { label, title, sub, dark = false } = Astro.props;
+---
+
+<section class:list={['page-hero', { 'page-hero--dark': dark }]} aria-label="Záhlaví stránky">
+  <div class="container page-hero__inner">
+    {label && <p class="label page-hero__label">{label}</p>}
+    <h1 class="page-hero__title">{title}</h1>
+    {sub && <p class="page-hero__sub">{sub}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-top: 120px;
+    padding-bottom: 4rem;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+
+  .page-hero--dark {
+    background: var(--color-ink);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .page-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 780px;
+  }
+
+  .page-hero__label {
+    margin-bottom: -0.25rem;
+  }
+
+  .page-hero--dark .page-hero__label {
+    color: var(--color-blue-light);
+  }
+
+  .page-hero__title {
+    font-size: clamp(2rem, 4.5vw, 3.75rem);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--color-ink);
+  }
+
+  .page-hero--dark .page-hero__title {
+    color: var(--color-white);
+  }
+
+  .page-hero__sub {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-grey);
+    line-height: 1.65;
+    max-width: 58ch;
+  }
+
+  .page-hero--dark .page-hero__sub {
+    color: rgba(255,255,255,0.65);
+  }
+
+  @media (max-width: 768px) {
+    .page-hero {
+      padding-top: 100px;
+      padding-bottom: 2.5rem;
+    }
+  }
+</style>

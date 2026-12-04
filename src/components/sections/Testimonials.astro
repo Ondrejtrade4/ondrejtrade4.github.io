@@ -1,0 +1,237 @@
+---
+import { cs } from '../../i18n/cs';
+const { sections } = cs;
+const { testimonials } = sections;
+---
+
+<section id="reference" class="testimonials" aria-labelledby="testimonials-heading">
+  <div class="container">
+
+    <div class="testimonials__header reveal">
+      <p class="label">{testimonials.label}</p>
+      <h2 id="testimonials-heading" class="testimonials__heading">{testimonials.title}</h2>
+    </div>
+
+    <!-- Featured 16:9 intro video -->
+    <div class="testimonials__featured-video reveal" data-delay="40">
+      <video
+        class="testimonials__featured"
+        src="/ondrej-uvod.mp4"
+        poster="/ondrej-uvod-poster.webp"
+        playsinline
+        controls
+        preload="metadata"
+        aria-label={testimonials.featuredVideoLabel}
+      ></video>
+    </div>
+
+    <div class="testimonials__layout">
+
+      <!-- Portrait video — left column -->
+      <div class="testimonials__video-col reveal" data-delay="60">
+        <div class="testimonials__video-wrap">
+          <video
+            class="testimonials__video"
+            src="/ondrej-video.mp4"
+            poster="/ondrej-video-poster.webp"
+            playsinline
+            controls
+            preload="metadata"
+            aria-label={testimonials.videoLabel}
+          ></video>
+          <div class="testimonials__video-label">
+            <span>{testimonials.videoLabel}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews — right column -->
+      <div class="testimonials__reviews">
+        {testimonials.items.map((item, i) => (
+          <blockquote class="testimonials__card reveal" data-delay={80 + i * 100}>
+            <svg class="testimonials__quote-icon" width="32" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+              <path d="M0 24V14.4C0 10.56 1.067 7.36 3.2 4.8 5.333 2.24 8.267.587 12 0l1.6 2.4C9.867 3.253 7.573 4.853 6.08 7.2 4.587 9.44 3.84 11.84 3.84 14.4H8V24H0zm16 0V14.4c0-3.84 1.067-7.04 3.2-9.6C21.333 2.24 24.267.587 28 0l1.6 2.4c-3.733.853-6.027 2.453-7.52 4.8-1.493 2.24-2.24 4.64-2.24 7.2H24V24H16z" fill="currentColor"/>
+            </svg>
+            <p class="testimonials__text">{item.quote}</p>
+            <footer class="testimonials__author">
+              <span class="testimonials__name">{item.name}</span>
+              <span class="testimonials__role">{item.role}</span>
+              <span class="testimonials__source">{item.source}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    padding-block: var(--section-pad);
+    background: var(--color-ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .testimonials__header {
+    margin-bottom: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .testimonials__heading {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-heading);
+    letter-spacing: var(--letter-spacing-h2);
+    line-height: var(--line-height-h2);
+    color: #fff;
+    max-width: 480px;
+  }
+
+  /* ── Featured 16:9 video ── */
+  .testimonials__featured-video {
+    margin-bottom: 3.5rem;
+  }
+
+  .testimonials__featured {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16/9;
+    border-radius: 20px;
+    display: block;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ── Layout: video left, reviews right ── */
+  .testimonials__layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  /* ── Video ── */
+  .testimonials__video-col {
+    position: sticky;
+    top: 100px;
+  }
+
+  .testimonials__video-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .testimonials__video {
+    width: 100%;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .testimonials__video-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.50);
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+
+  /* ── Review cards ── */
+  .testimonials__reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .testimonials__card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0;
+    transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+
+  .testimonials__card:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.14);
+  }
+
+  .testimonials__quote-icon {
+    color: var(--color-blue-light);
+    opacity: 0.60;
+    flex-shrink: 0;
+    width: 28px;
+    height: auto;
+  }
+
+  .testimonials__text {
+    font-size: var(--font-size-body-lg);
+    color: rgba(255,255,255,0.88);
+    line-height: 1.7;
+    quotes: none;
+    margin: 0;
+    font-style: italic;
+  }
+
+  .testimonials__author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .testimonials__name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+
+  .testimonials__role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-blue-light);
+    opacity: 0.80;
+    letter-spacing: 0.03em;
+  }
+
+  .testimonials__source {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 0.1rem;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 860px) {
+    .testimonials__layout {
+      grid-template-columns: 1fr;
+    }
+
+    .testimonials__video-col {
+      position: static;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .testimonials__video-col {
+      max-width: 240px;
+    }
+
+    .testimonials__text {
+      font-size: var(--font-size-body);
+    }
+  }
+</style>
