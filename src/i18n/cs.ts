@@ -144,7 +144,7 @@ export const cs = {
     ],
     social: [
       { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'linkedin' },
-      { label: 'Instagram', href: 'https://www.instagram.com/', icon: 'instagram' },
+      { label: 'Instagram', href: 'https://www.instagram.com/imondrejmaly/', icon: 'instagram' },
     ],
   },
 };
