@@ -94,6 +94,12 @@ export const cs = {
           role: 'Funded trader, 3× FTMO',
           source: 'FundedMind Exclusive',
         },
+        {
+          quote: 'Já jsem za to hrozně rád, že jsem do mentoringu s Ondrou šel. Na tu hlavu.',
+          name: 'Ondřej Vejvoda',
+          role: 'Trader',
+          source: 'FundedMind rozhovor',
+        },
       ],
     },
     faq: {
