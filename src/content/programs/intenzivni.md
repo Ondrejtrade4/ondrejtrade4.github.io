@@ -1,6 +1,6 @@
 ---
 name: Intenzivní program
-order: 3
+order: 4
 tagline: Hluboká práce v krátkém čase.
 duration: Individuálně
 features:

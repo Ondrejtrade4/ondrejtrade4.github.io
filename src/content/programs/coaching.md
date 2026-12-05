@@ -1,6 +1,6 @@
 ---
 name: 1:1 Coaching
-order: 2
+order: 3
 tagline: Dlouhodobá práce na výkonu.
 duration: 3 měsíce
 features:
