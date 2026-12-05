@@ -48,6 +48,21 @@ import PageHero from '../components/ui/PageHero.astro';
           <p>Pokud hledáte rychlou injekci sebedůvěry nebo inspiraci na pódiu, spolupráce pravděpodobně nebude fungovat. Pokud hledáte systém, který funguje i v těžkých dnech — mluvme.</p>
         </div>
 
+        <div class="about-block reveal" data-delay="320">
+          <h2 class="about-block__title">Rozhovory a podcasty</h2>
+          <ul class="about-list about-list--links">
+            <li>
+              <a href="https://music.amazon.com/podcasts/8cdf3a41-28f1-4dac-ac5d-f0ba76dcf880/finan%C4%8Dn%C3%AD-backstage" target="_blank" rel="noopener"><strong>Finanční backstage #21: Změň sebe, změníš svůj trading</strong></a> — o tradingu, řízení rizika a mindsetu (2026)
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=IQ0OuTfLDmM" target="_blank" rel="noopener"><strong>Tradecast: Úspěšně měním vnímání trhu stovkám traderů</strong></a> — rozhovor na YouTube (2024), také na <a href="https://podcasts.apple.com/gb/podcast/ond%C5%99ej-mal%C3%BD-%C3%BAsp%C4%9B%C5%A1n%C4%9B-m%C4%9Bn%C3%ADm-vn%C3%ADm%C3%A1n%C3%AD-trhu-stovk%C3%A1m-trader%C5%AF/id1715829636?i=1000646423817" target="_blank" rel="noopener">Apple Podcasts</a>
+            </li>
+            <li>
+              <a href="https://podcasts.apple.com/cz/podcast/id1558868655" target="_blank" rel="noopener"><strong>Malý projev s Velkým cílem</strong></a> — můj vlastní podcast
+            </li>
+          </ul>
+        </div>
+
       </div>
 
       <!-- Sidebar -->
@@ -139,6 +154,10 @@ import PageHero from '../components/ui/PageHero.astro';
   }
 
   .about-list strong { color: var(--color-ink); font-weight: 500; }
+
+  .about-list--links a { text-decoration: underline; text-underline-offset: 3px; transition: color var(--dur-fast) var(--ease); }
+  .about-list--links a:hover,
+  .about-list--links a:hover strong { color: var(--color-blue); }
 
   /* Aside */
   .about-page__aside {
