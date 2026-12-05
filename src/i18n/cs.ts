@@ -94,6 +94,12 @@ export const cs = {
           role: 'Funded trader, 3× FTMO',
           source: 'FundedMind Exclusive',
         },
+        {
+          quote: 'Já jsem za to hrozně rád, že jsem do mentoringu s Ondrou šel. Na tu hlavu.',
+          name: 'Ondřej Vejvoda',
+          role: 'Trader',
+          source: 'FundedMind rozhovor',
+        },
       ],
     },
     faq: {
@@ -105,7 +111,7 @@ export const cs = {
     finalCta: {
       label: 'Kontakt',
       title: 'Začněme jednou konzultací',
-      sub: 'Šedesát minut, žádné závazky. Zjistíme, jestli spolupráce dává smysl. Odpovím do 48 hodin.',
+      sub: 'Jedna session a měsíc konzultací přes WhatsApp. Bez závazku k další spolupráci. Odpovím do 48 hodin.',
       btnLabel: 'Rezervovat konzultaci',
       btnHref: '/konzultace',
       note: 'Odpovím do 48 hodin',
@@ -143,8 +149,7 @@ export const cs = {
       { label: 'Disclaimer', href: '/disclaimer' },
     ],
     social: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'linkedin' },
-      { label: 'Instagram', href: 'https://www.instagram.com/', icon: 'instagram' },
+      { label: 'Instagram', href: 'https://www.instagram.com/imondrejmaly/', icon: 'instagram' },
     ],
   },
 };

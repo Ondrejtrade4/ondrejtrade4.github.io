@@ -8,19 +8,19 @@ const programs = (await getCollection('programs')).sort((a, b) => a.data.order -
 
 <PageLayout
   title="Spolupráce | Ondřej Malý — Performance Coach"
-  description="Tři formáty spolupráce: jednorázová konzultace, 1:1 coaching nebo intenzivní program. Vyberte co sedí vaší situaci."
+  description="Čtyři formáty spolupráce: jednorázová konzultace, dvouměsíční mentoring, 1:1 coaching nebo intenzivní program. Vyberte co sedí vaší situaci."
 >
   <PageHero
     label="Spolupráce"
     title="Jak můžeme pracovat"
-    sub="Tři formáty. Každý pro jinou situaci. Všechny začínají konzultací, kde zjistíme, co dává smysl."
+    sub="Čtyři formáty. Každý pro jinou situaci. Všechny začínají konzultací, kde zjistíme, co dává smysl."
   />
 
   <section class="programs-page">
     <div class="container">
       <ol class="programs-list" role="list">
         {programs.map((p, i) => (
-          <li class="program-detail" id={p.data.name === 'Konzultace' ? 'konzultace' : p.data.name === '1:1 Coaching' ? 'coaching' : 'intenzivni'}>
+          <li class="program-detail" id={p.id}>
             <div class="program-detail__header reveal">
               <div class="program-detail__meta">
                 <p class="label">{p.data.name}</p>
@@ -51,7 +51,7 @@ const programs = (await getCollection('programs')).sort((a, b) => a.data.order -
 
       <!-- FAQ o ceně -->
       <div class="price-note reveal">
-        <p><strong>Ceny za coaching jsou individuální</strong> a závisí na rozsahu a délce spolupráce. Konzultace je pevná cena. Ostatní formáty nastavujeme na první schůzce.</p>
+        <p><strong>Konzultace, mentoring i 1:1 coaching mají pevnou cenu.</strong> Cenu intenzivního programu nastavujeme individuálně na první schůzce podle rozsahu spolupráce.</p>
         <a href="/caste-dotazy" class="text-link">Nejčastější otázky →</a>
       </div>
     </div>

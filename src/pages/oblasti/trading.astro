@@ -35,9 +35,19 @@ import PageHero from '../../components/ui/PageHero.astro';
           <p>Neslibuji výnosy ani výsledky obchodování. Slibuji, že budete schopni obchodovat podle vlastního plánu konzistentně — i v dnech, kdy to jde nejtíž.</p>
         </div>
 
+        <div class="area-block reveal" data-delay="120">
+          <h2 class="area-block__title">Příběhy studentů</h2>
+          <ul class="area-list">
+            <li><strong>Petr Mucka</strong> — dnes trading coach ve FundedMind. Do mentoringu přišel, protože cítil, že v technické analýze se už neposune a potřebuje pracovat na hlavě. Společně jsme prošli jeho rutiny a přístup a nastavili stav mysli pro obchodování.</li>
+            <li><strong>David Jaroš</strong> — dnes mentor v FXCG. Než se dostal na jejich trading floor, prošel mým mentoringem a společně jsme nastavili jeho obchodní proces.</li>
+            <li><strong>Patrik Babor</strong> — forex trader: „Moje první payouty přišly až v OM.“</li>
+          </ul>
+          <p>Celé rozhovory najdete v mém podcastu <a href="https://podcasts.apple.com/cz/podcast/id1558868655" target="_blank" rel="noopener" class="text-link">Malý projev s Velkým cílem</a>.</p>
+        </div>
+
         <div class="area-block reveal" data-delay="160">
           <h2 class="area-block__title">Co to není</h2>
-          <p class="area-disclaimer">Coaching v oblasti tradingu se zaměřuje <strong>výhradně na psychologii, disciplínu a rozhodování</strong>. Neposkytuje investiční poradenství, nedoporučuje konkrétní obchody ani strategie. Obchodování na finančních trzích nese riziko ztráty kapitálu.</p>
+          <p class="area-disclaimer">Coaching v oblasti tradingu se zaměřuje <strong>výhradně na psychologii, disciplínu a rozhodování</strong>. Neposkytuje investiční poradenství, nedoporučuje konkrétní obchody ani strategie. Obchodování na finančních trzích nese riziko ztráty kapitálu. Coaching ani mentoring nenahrazují psychoterapii ani lékařskou péči.</p>
           <a href="/disclaimer" class="text-link">Celý disclaimer →</a>
         </div>
 
@@ -65,6 +75,8 @@ import PageHero from '../../components/ui/PageHero.astro';
 
 <style>
   .area-page { padding-block: var(--section-pad); }
+
+  .area-list + p { margin-top: 1rem; }
 
   .area-page__grid {
     display: grid;
